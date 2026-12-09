@@ -1,0 +1,107 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AmazonOpensearch.Core.ErrorResponse;
+using AmazonOpensearch.Core.Models;
+using AmazonOpensearch.Models;
+
+namespace AmazonOpensearch.Errors;
+
+public sealed class ListMigrationsError : ApiError
+{
+    private readonly Optional<AccessDeniedException> _accessDeniedExceptionValue;
+
+    private readonly Optional<DisabledOperationException> _disabledOperationExceptionValue;
+
+    private readonly Optional<InternalException> _internalExceptionValue;
+
+    private readonly Optional<ValidationExceptionModel> _validationExceptionModelValue;
+
+    private ListMigrationsError(Optional<AccessDeniedException> accessDeniedExceptionValue,
+        Optional<DisabledOperationException> disabledOperationExceptionValue,
+        Optional<InternalException> internalExceptionValue,
+        Optional<ValidationExceptionModel> validationExceptionModelValue,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _accessDeniedExceptionValue = accessDeniedExceptionValue;
+        _disabledOperationExceptionValue = disabledOperationExceptionValue;
+        _internalExceptionValue = internalExceptionValue;
+        _validationExceptionModelValue = validationExceptionModelValue;
+    }
+
+    private static ListMigrationsError AsAccessDeniedException(AccessDeniedException value) =>
+        new(Optional<AccessDeniedException>.Some(value), default, default, default, default);
+
+    private static ListMigrationsError AsDisabledOperationException(DisabledOperationException value) =>
+        new(default, Optional<DisabledOperationException>.Some(value), default, default, default);
+
+    private static ListMigrationsError AsInternalException(InternalException value) =>
+        new(default, default, Optional<InternalException>.Some(value), default, default);
+
+    private static ListMigrationsError AsValidationExceptionModel(ValidationExceptionModel value) =>
+        new(default, default, default, Optional<ValidationExceptionModel>.Some(value), default);
+
+    private static ListMigrationsError AsFallback(RawError value) =>
+        new(default, default, default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value) =>
+        _accessDeniedExceptionValue.TryGetValue(out value);
+
+    public bool TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value) =>
+        _disabledOperationExceptionValue.TryGetValue(out value);
+
+    public bool TryGetInternalException([NotNullWhen(true)] out InternalException? value) =>
+        _internalExceptionValue.TryGetValue(out value);
+
+    public bool TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value) =>
+        _validationExceptionModelValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<AccessDeniedException, TResult> onAccessDeniedException,
+        Func<DisabledOperationException, TResult> onDisabledOperationException,
+        Func<InternalException, TResult> onInternalException,
+        Func<ValidationExceptionModel, TResult> onValidationExceptionModel,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetAccessDeniedException(out var accessDeniedExceptionValue) => onAccessDeniedException(
+                accessDeniedExceptionValue),
+            _ when TryGetDisabledOperationException(
+                out var disabledOperationExceptionValue) => onDisabledOperationException(
+                disabledOperationExceptionValue),
+            _ when TryGetInternalException(out var internalExceptionValue) => onInternalException(
+                internalExceptionValue),
+            _ when TryGetValidationExceptionModel(out var validationExceptionModelValue) => onValidationExceptionModel(
+                validationExceptionModelValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(ListMigrationsError)} holds no value.")
+        };
+
+    public void Match(Action<AccessDeniedException> onAccessDeniedException,
+        Action<DisabledOperationException> onDisabledOperationException,
+        Action<InternalException> onInternalException,
+        Action<ValidationExceptionModel> onValidationExceptionModel,
+        Action<RawError> otherwise)
+    {
+        if (TryGetAccessDeniedException(out var accessDeniedExceptionValue)) onAccessDeniedException(
+            accessDeniedExceptionValue);
+        else if (TryGetDisabledOperationException(
+            out var disabledOperationExceptionValue)) onDisabledOperationException(disabledOperationExceptionValue);
+        else if (TryGetInternalException(out var internalExceptionValue)) onInternalException(internalExceptionValue);
+        else if (TryGetValidationExceptionModel(out var validationExceptionModelValue)) onValidationExceptionModel(
+            validationExceptionModelValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(ListMigrationsError)} holds no value.");
+    }
+
+    private static Task<ListMigrationsError> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            400 => response.Json<ValidationExceptionModel>().As(AsValidationExceptionModel),
+            403 => response.Json<AccessDeniedException>().As(AsAccessDeniedException),
+            409 => response.Json<DisabledOperationException>().As(AsDisabledOperationException),
+            500 => response.Json<InternalException>().As(AsInternalException),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<ListMigrationsError> Response { get; } = new(Create);
+}
