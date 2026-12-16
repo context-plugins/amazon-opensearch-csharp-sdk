@@ -13,6 +13,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `CancelDomainConfigChange(CancelDomainConfigChangeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `CancelDomainConfigChangeResponse`
+- **Result**: `Task<ApiResult<CancelDomainConfigChangeResponse, CancelDomainConfigChangeError>> CancelDomainConfigChangeAsResult(CancelDomainConfigChangeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDomainConfigChangeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `CancelDomainConfigChange1(CancelDomainConfigChange1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `CancelDomainConfigChangeResponse`
+- **Result**: `Task<ApiResult<CancelDomainConfigChangeResponse, CancelDomainConfigChange1Error>> CancelDomainConfigChange1AsResult(CancelDomainConfigChange1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelDomainConfigChange1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `DescribeDomainConfig(DescribeDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DescribeDomainConfigResponse`
+- **Result**: `Task<ApiResult<DescribeDomainConfigResponse, DescribeDomainConfigError>> DescribeDomainConfigAsResult(DescribeDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `DescribeElasticsearchDomainConfig(DescribeElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DescribeElasticsearchDomainConfigResponse`
+- **Result**: `Task<ApiResult<DescribeElasticsearchDomainConfigResponse, DescribeElasticsearchDomainConfigError>> DescribeElasticsearchDomainConfigAsResult(DescribeElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeElasticsearchDomainConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `UpdateDomainConfig(UpdateDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `UpdateDomainConfigResponse`
+- **Result**: `Task<ApiResult<UpdateDomainConfigResponse, UpdateDomainConfigError>> UpdateDomainConfigAsResult(UpdateDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDomainConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.Config` · Source: `src/AmazonOpensearch/Api/Config.cs` · 6 o
 - **Signature**: `UpdateElasticsearchDomainConfig(UpdateElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `UpdateElasticsearchDomainConfigResponse`
+- **Result**: `Task<ApiResult<UpdateElasticsearchDomainConfigResponse, UpdateElasticsearchDomainConfigError>> UpdateElasticsearchDomainConfigAsResult(UpdateElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateElasticsearchDomainConfigError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

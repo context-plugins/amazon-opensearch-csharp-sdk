@@ -19,8 +19,9 @@ public record Packages201511Request
     /// <summary>
     /// Type of package. Currently supports only TXT-DICTIONARY.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("PackageType")]
-    public string PackageType { get; } = "TXT-DICTIONARY";
+    public string PackageType { get; private init; } = "TXT-DICTIONARY";
 
     /// <summary>
     /// Description of the package.

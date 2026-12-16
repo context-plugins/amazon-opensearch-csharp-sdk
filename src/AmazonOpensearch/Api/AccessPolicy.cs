@@ -53,6 +53,32 @@ public sealed class AccessPolicy
             cancellationToken);
 
     /// <summary>
+    /// Create Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CreateAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a data access policy for OpenSearch Serverless. Access policies limit access to collections and the resources within them, and allow a user to access that data irrespective of the access mechanism or network source. For more information, see Data access control for Amazon OpenSearch Serverless.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CreateAccessPolicyError>> CreateAccessPolicyAsResult(CreateAccessPolicyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#CreateAccessPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            CreateAccessPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class AccessPolicy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/#DeleteAccessPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteAccessPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteAccessPolicyError>> DeleteAccessPolicyAsResult(DeleteAccessPolicyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/#DeleteAccessPolicy"),
             [],
             [],
@@ -107,6 +159,32 @@ public sealed class AccessPolicy
             cancellationToken);
 
     /// <summary>
+    /// Get Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="GetAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Returns an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, GetAccessPolicyError>> GetAccessPolicyAsResult(GetAccessPolicyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#GetAccessPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            GetAccessPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Access Policies
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -134,6 +212,32 @@ public sealed class AccessPolicy
             cancellationToken);
 
     /// <summary>
+    /// List Access Policies
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListAccessPoliciesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about a list of OpenSearch Serverless access policies.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListAccessPoliciesError>> ListAccessPoliciesAsResult(ListAccessPoliciesOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#ListAccessPolicies"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListAccessPoliciesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Access Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -148,6 +252,32 @@ public sealed class AccessPolicy
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/#UpdateAccessPolicy"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            UpdateAccessPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Access Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="UpdateAccessPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Updates an OpenSearch Serverless access policy. For more information, see Data access control for Amazon OpenSearch Serverless.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, UpdateAccessPolicyError>> UpdateAccessPolicyAsResult(UpdateAccessPolicyOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/#UpdateAccessPolicy"),
             [],
             [],

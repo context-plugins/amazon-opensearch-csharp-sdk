@@ -12,6 +12,7 @@ Accessor: `client.TagsRemoval` · Source: `src/AmazonOpensearch/Api/TagsRemoval.
 - **Auth**: `options.Sigv4`
 - **Signature**: `RemoveTags(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, RemoveTagsError>> RemoveTagsAsResult(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTagsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.TagsRemoval` · Source: `src/AmazonOpensearch/Api/TagsRemoval.
 - **Auth**: `options.Sigv4`
 - **Signature**: `RemoveTags1(RemoveTags1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, RemoveTags1Error>> RemoveTags1AsResult(RemoveTags1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTags1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

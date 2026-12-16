@@ -13,6 +13,7 @@ Accessor: `client.Capability` · Source: `src/AmazonOpensearch/Api/Capability.cs
 - **Signature**: `DeregisterCapability(DeregisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `CapabilityName`
 - **Returns**: `DeregisterCapabilityResponse`
+- **Result**: `Task<ApiResult<DeregisterCapabilityResponse, DeregisterCapabilityError>> DeregisterCapabilityAsResult(DeregisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Capability` · Source: `src/AmazonOpensearch/Api/Capability.cs
 - **Signature**: `GetCapability(GetCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`, `CapabilityName`
 - **Returns**: `GetCapabilityResponse`
+- **Result**: `Task<ApiResult<GetCapabilityResponse, GetCapabilityError>> GetCapabilityAsResult(GetCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Capability` · Source: `src/AmazonOpensearch/Api/Capability.cs
 - **Signature**: `RegisterCapability(RegisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ApplicationId`
 - **Returns**: `RegisterCapabilityResponse`
+- **Result**: `Task<ApiResult<RegisterCapabilityResponse, RegisterCapabilityError>> RegisterCapabilityAsResult(RegisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterCapabilityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -13,6 +13,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `CreateIndex(CreateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `CreateIndexResponse`
+- **Result**: `Task<ApiResult<CreateIndexResponse, CreateIndexError>> CreateIndexAsResult(CreateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `CreateIndexAmazonOpenSearchServiceIndexApi(CreateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateIndexAmazonOpenSearchServiceIndexApiError>> CreateIndexAmazonOpenSearchServiceIndexApiAsResult(CreateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIndexAmazonOpenSearchServiceIndexApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `DeleteIndex(DeleteIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `IndexName`
 - **Returns**: `DeleteIndexResponse`
+- **Result**: `Task<ApiResult<DeleteIndexResponse, DeleteIndexError>> DeleteIndexAsResult(DeleteIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `DeleteIndexAmazonOpenSearchServiceIndexApi(DeleteIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteIndexAmazonOpenSearchServiceIndexApiError>> DeleteIndexAmazonOpenSearchServiceIndexApiAsResult(DeleteIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIndexAmazonOpenSearchServiceIndexApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `GetIndex(GetIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `IndexName`
 - **Returns**: `GetIndexResponse`
+- **Result**: `Task<ApiResult<GetIndexResponse, GetIndexError>> GetIndexAsResult(GetIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -109,6 +114,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `GetIndexAmazonOpenSearchServiceIndexApi(GetIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetIndexAmazonOpenSearchServiceIndexApiError>> GetIndexAmazonOpenSearchServiceIndexApiAsResult(GetIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIndexAmazonOpenSearchServiceIndexApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +131,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `UpdateIndex(UpdateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `IndexName`
 - **Returns**: `UpdateIndexResponse`
+- **Result**: `Task<ApiResult<UpdateIndexResponse, UpdateIndexError>> UpdateIndexAsResult(UpdateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIndexError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +154,7 @@ Accessor: `client.IndexApi` · Source: `src/AmazonOpensearch/Api/IndexApi.cs` ·
 - **Signature**: `UpdateIndexAmazonOpenSearchServiceIndexApi(UpdateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateIndexAmazonOpenSearchServiceIndexApiError>> UpdateIndexAmazonOpenSearchServiceIndexApiAsResult(UpdateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIndexAmazonOpenSearchServiceIndexApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

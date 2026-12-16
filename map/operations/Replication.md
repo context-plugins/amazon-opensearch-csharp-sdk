@@ -13,6 +13,7 @@ Accessor: `client.Replication` · Source: `src/AmazonOpensearch/Api/Replication.
 - **Signature**: `AddReplicationPeer(AddReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `AddReplicationPeerResponse`
+- **Result**: `Task<ApiResult<AddReplicationPeerResponse, AddReplicationPeerError>> AddReplicationPeerAsResult(AddReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddReplicationPeerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Replication` · Source: `src/AmazonOpensearch/Api/Replication.
 - **Signature**: `DescribeDomainReplication(DescribeDomainReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DescribeDomainReplicationResponse`
+- **Result**: `Task<ApiResult<DescribeDomainReplicationResponse, DescribeDomainReplicationError>> DescribeDomainReplicationAsResult(DescribeDomainReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Replication` · Source: `src/AmazonOpensearch/Api/Replication.
 - **Signature**: `FailoverReplication(FailoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `FailoverReplicationResponse`
+- **Result**: `Task<ApiResult<FailoverReplicationResponse, FailoverReplicationError>> FailoverReplicationAsResult(FailoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<FailoverReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Replication` · Source: `src/AmazonOpensearch/Api/Replication.
 - **Signature**: `RemoveReplicationPeer(RemoveReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `RemoveReplicationPeerResponse`
+- **Result**: `Task<ApiResult<RemoveReplicationPeerResponse, RemoveReplicationPeerError>> RemoveReplicationPeerAsResult(RemoveReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveReplicationPeerError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Replication` · Source: `src/AmazonOpensearch/Api/Replication.
 - **Signature**: `SwitchoverReplication(SwitchoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `SwitchoverReplicationResponse`
+- **Result**: `Task<ApiResult<SwitchoverReplicationResponse, SwitchoverReplicationError>> SwitchoverReplicationAsResult(SwitchoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SwitchoverReplicationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

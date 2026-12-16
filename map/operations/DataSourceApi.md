@@ -13,6 +13,7 @@ Accessor: `client.DataSourceApi` · Source: `src/AmazonOpensearch/Api/DataSource
 - **Signature**: `AddDataSource(AddDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `AddDataSourceResponse`
+- **Result**: `Task<ApiResult<AddDataSourceResponse, AddDataSourceError>> AddDataSourceAsResult(AddDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddDataSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.DataSourceApi` · Source: `src/AmazonOpensearch/Api/DataSource
 - **Signature**: `DeleteDataSource(DeleteDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `Name`
 - **Returns**: `DeleteDataSourceResponse`
+- **Result**: `Task<ApiResult<DeleteDataSourceResponse, DeleteDataSourceError>> DeleteDataSourceAsResult(DeleteDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDataSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.DataSourceApi` · Source: `src/AmazonOpensearch/Api/DataSource
 - **Signature**: `GetDataSource(GetDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `Name`
 - **Returns**: `GetDataSourceResponse`
+- **Result**: `Task<ApiResult<GetDataSourceResponse, GetDataSourceError>> GetDataSourceAsResult(GetDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDataSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.DataSourceApi` · Source: `src/AmazonOpensearch/Api/DataSource
 - **Signature**: `ListDataSources(ListDataSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `ListDataSourcesResponse`
+- **Result**: `Task<ApiResult<ListDataSourcesResponse, ListDataSourcesError>> ListDataSourcesAsResult(ListDataSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDataSourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.DataSourceApi` · Source: `src/AmazonOpensearch/Api/DataSource
 - **Signature**: `UpdateDataSource(UpdateDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`, `Name`
 - **Returns**: `UpdateDataSourceResponse`
+- **Result**: `Task<ApiResult<UpdateDataSourceResponse, UpdateDataSourceError>> UpdateDataSourceAsResult(UpdateDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDataSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetDependencyFailureException([NotNullWhen(true)] out DependencyFailureException? value)` [424] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

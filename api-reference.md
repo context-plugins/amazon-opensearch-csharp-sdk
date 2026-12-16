@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<CreateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicy.CreateAccessPolicyAsResult(new CreateAccessPolicyOperationRequest
+{
+    XAmzTarget = XAmzTarget.OpenSearchServerlessCreateAccessPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<CreateAccessPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateAccessPolicyError](src/AmazonOpensearch/Errors/CreateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateAccessPolicyError&gt;&gt; CreateAccessPolicyAsResult(CreateAccessPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicy.DeleteAccessPolicyAsResult(new DeleteAccessPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteAccessPolicy.OpenSearchServerlessDeleteAccessPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DeleteAccessPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteAccessPolicyError](src/AmazonOpensearch/Errors/DeleteAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccessPolicyError&gt;&gt; DeleteAccessPolicyAsResult(DeleteAccessPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<GetAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicy.GetAccessPolicyAsResult(new GetAccessPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetGetAccessPolicy.OpenSearchServerlessGetAccessPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<GetAccessPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetAccessPolicyError](src/AmazonOpensearch/Errors/GetAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccessPolicyError&gt;&gt; GetAccessPolicyAsResult(GetAccessPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +330,29 @@ catch (ApiException<ListAccessPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicy.ListAccessPoliciesAsResult(new ListAccessPoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetListAccessPolicies.OpenSearchServerlessListAccessPolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +371,8 @@ catch (ApiException<ListAccessPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListAccessPoliciesError](src/AmazonOpensearch/Errors/ListAccessPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAccessPoliciesError&gt;&gt; ListAccessPoliciesAsResult(ListAccessPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +423,29 @@ catch (ApiException<UpdateAccessPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPolicy.UpdateAccessPolicyAsResult(new UpdateAccessPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateAccessPolicy.OpenSearchServerlessUpdateAccessPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +464,8 @@ catch (ApiException<UpdateAccessPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateAccessPolicyError](src/AmazonOpensearch/Errors/UpdateAccessPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAccessPolicyError&gt;&gt; UpdateAccessPolicyAsResult(UpdateAccessPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -397,6 +522,34 @@ catch (ApiException<DeregisterCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capability.DeregisterCapabilityAsResult(new DeregisterCapabilityRequest
+{
+    ApplicationId = "some example string",
+    CapabilityName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -415,6 +568,8 @@ catch (ApiException<DeregisterCapabilityError> ex)
 **OnSuccess**: <code>[DeregisterCapabilityResponse](src/AmazonOpensearch/Models/DeregisterCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeregisterCapabilityError](src/AmazonOpensearch/Errors/DeregisterCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterCapabilityResponse, DeregisterCapabilityError&gt;&gt; DeregisterCapabilityAsResult(DeregisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -467,6 +622,34 @@ catch (ApiException<GetCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capability.GetCapabilityAsResult(new GetCapabilityRequest
+{
+    ApplicationId = "some example string",
+    CapabilityName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -485,6 +668,8 @@ catch (ApiException<GetCapabilityError> ex)
 **OnSuccess**: <code>[GetCapabilityResponse](src/AmazonOpensearch/Models/GetCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetCapabilityError](src/AmazonOpensearch/Errors/GetCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCapabilityResponse, GetCapabilityError&gt;&gt; GetCapabilityAsResult(GetCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -536,6 +721,33 @@ catch (ApiException<RegisterCapabilityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Capability.RegisterCapabilityAsResult(new RegisterCapabilityRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterCapabilityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -554,6 +766,8 @@ catch (ApiException<RegisterCapabilityError> ex)
 **OnSuccess**: <code>[RegisterCapabilityResponse](src/AmazonOpensearch/Models/RegisterCapabilityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RegisterCapabilityError](src/AmazonOpensearch/Errors/RegisterCapabilityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterCapabilityResponse, RegisterCapabilityError&gt;&gt; RegisterCapabilityAsResult(RegisterCapabilityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -608,6 +822,29 @@ catch (ApiException<BatchGetCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Collection.BatchGetCollectionAsResult(new BatchGetCollectionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceCollectionApi.OpenSearchServerlessBatchGetCollection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -626,6 +863,8 @@ catch (ApiException<BatchGetCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[BatchGetCollectionError](src/AmazonOpensearch/Errors/BatchGetCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetCollectionError&gt;&gt; BatchGetCollectionAsResult(BatchGetCollectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -676,6 +915,29 @@ catch (ApiException<CreateCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Collection.CreateCollectionAsResult(new CreateCollectionOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateCollection.OpenSearchServerlessCreateCollection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -694,6 +956,8 @@ catch (ApiException<CreateCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateCollectionError](src/AmazonOpensearch/Errors/CreateCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCollectionError&gt;&gt; CreateCollectionAsResult(CreateCollectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -744,6 +1008,29 @@ catch (ApiException<DeleteCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Collection.DeleteCollectionAsResult(new DeleteCollectionOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCollection.OpenSearchServerlessDeleteCollection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -762,6 +1049,8 @@ catch (ApiException<DeleteCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteCollectionError](src/AmazonOpensearch/Errors/DeleteCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCollectionError&gt;&gt; DeleteCollectionAsResult(DeleteCollectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -812,6 +1101,29 @@ catch (ApiException<ListCollectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Collection.ListCollectionsAsResult(new ListCollectionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListCollections.OpenSearchServerlessListCollections,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -830,6 +1142,8 @@ catch (ApiException<ListCollectionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListCollectionsError](src/AmazonOpensearch/Errors/ListCollectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListCollectionsError&gt;&gt; ListCollectionsAsResult(ListCollectionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -880,6 +1194,29 @@ catch (ApiException<UpdateCollectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Collection.UpdateCollectionAsResult(new UpdateCollectionOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateCollection.OpenSearchServerlessUpdateCollection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -898,6 +1235,8 @@ catch (ApiException<UpdateCollectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateCollectionError](src/AmazonOpensearch/Errors/UpdateCollectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateCollectionError&gt;&gt; UpdateCollectionAsResult(UpdateCollectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -952,6 +1291,29 @@ catch (ApiException<BatchGetCollectionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CollectionGroup.BatchGetCollectionGroupAsResult(new BatchGetCollectionGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceCollectionGroupApi.OpenSearchServerlessBatchGetCollectionGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -970,6 +1332,8 @@ catch (ApiException<BatchGetCollectionGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[BatchGetCollectionGroupError](src/AmazonOpensearch/Errors/BatchGetCollectionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetCollectionGroupError&gt;&gt; BatchGetCollectionGroupAsResult(BatchGetCollectionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1020,6 +1384,29 @@ catch (ApiException<CreateCollectionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CollectionGroup.CreateCollectionGroupAsResult(new CreateCollectionGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateCollectionGroup.OpenSearchServerlessCreateCollectionGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1038,6 +1425,8 @@ catch (ApiException<CreateCollectionGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateCollectionGroupError](src/AmazonOpensearch/Errors/CreateCollectionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCollectionGroupError&gt;&gt; CreateCollectionGroupAsResult(CreateCollectionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1088,6 +1477,29 @@ catch (ApiException<DeleteCollectionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CollectionGroup.DeleteCollectionGroupAsResult(new DeleteCollectionGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCollectionGroup.OpenSearchServerlessDeleteCollectionGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1106,6 +1518,8 @@ catch (ApiException<DeleteCollectionGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteCollectionGroupError](src/AmazonOpensearch/Errors/DeleteCollectionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCollectionGroupError&gt;&gt; DeleteCollectionGroupAsResult(DeleteCollectionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1156,6 +1570,29 @@ catch (ApiException<ListCollectionGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CollectionGroup.ListCollectionGroupsAsResult(new ListCollectionGroupsOperationRequest
+{
+    XAmzTarget = XAmzTargetListCollectionGroups.OpenSearchServerlessListCollectionGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1174,6 +1611,8 @@ catch (ApiException<ListCollectionGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListCollectionGroupsError](src/AmazonOpensearch/Errors/ListCollectionGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListCollectionGroupsError&gt;&gt; ListCollectionGroupsAsResult(ListCollectionGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1224,6 +1663,29 @@ catch (ApiException<UpdateCollectionGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CollectionGroup.UpdateCollectionGroupAsResult(new UpdateCollectionGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateCollectionGroup.OpenSearchServerlessUpdateCollectionGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1242,6 +1704,8 @@ catch (ApiException<UpdateCollectionGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateCollectionGroupError](src/AmazonOpensearch/Errors/UpdateCollectionGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateCollectionGroupError&gt;&gt; UpdateCollectionGroupAsResult(UpdateCollectionGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1297,6 +1761,33 @@ catch (ApiException<CancelDomainConfigChangeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.CancelDomainConfigChangeAsResult(new CancelDomainConfigChangeRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelDomainConfigChangeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1315,6 +1806,8 @@ catch (ApiException<CancelDomainConfigChangeError> ex)
 **OnSuccess**: <code>[CancelDomainConfigChangeResponse](src/AmazonOpensearch/Models/CancelDomainConfigChangeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CancelDomainConfigChangeError](src/AmazonOpensearch/Errors/CancelDomainConfigChangeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelDomainConfigChangeResponse, CancelDomainConfigChangeError&gt;&gt; CancelDomainConfigChangeAsResult(CancelDomainConfigChangeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1366,6 +1859,33 @@ catch (ApiException<CancelDomainConfigChange1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.CancelDomainConfigChange1AsResult(new CancelDomainConfigChange1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelDomainConfigChangeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1384,6 +1904,8 @@ catch (ApiException<CancelDomainConfigChange1Error> ex)
 **OnSuccess**: <code>[CancelDomainConfigChangeResponse](src/AmazonOpensearch/Models/CancelDomainConfigChangeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CancelDomainConfigChange1Error](src/AmazonOpensearch/Errors/CancelDomainConfigChange1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelDomainConfigChangeResponse, CancelDomainConfigChange1Error&gt;&gt; CancelDomainConfigChange1AsResult(CancelDomainConfigChange1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1435,6 +1957,33 @@ catch (ApiException<DescribeDomainConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.DescribeDomainConfigAsResult(new DescribeDomainConfigRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1453,6 +2002,8 @@ catch (ApiException<DescribeDomainConfigError> ex)
 **OnSuccess**: <code>[DescribeDomainConfigResponse](src/AmazonOpensearch/Models/DescribeDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainConfigError](src/AmazonOpensearch/Errors/DescribeDomainConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainConfigResponse, DescribeDomainConfigError&gt;&gt; DescribeDomainConfigAsResult(DescribeDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1504,6 +2055,33 @@ catch (ApiException<DescribeElasticsearchDomainConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.DescribeElasticsearchDomainConfigAsResult(new DescribeElasticsearchDomainConfigRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeElasticsearchDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1522,6 +2100,8 @@ catch (ApiException<DescribeElasticsearchDomainConfigError> ex)
 **OnSuccess**: <code>[DescribeElasticsearchDomainConfigResponse](src/AmazonOpensearch/Models/DescribeElasticsearchDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeElasticsearchDomainConfigError](src/AmazonOpensearch/Errors/DescribeElasticsearchDomainConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeElasticsearchDomainConfigResponse, DescribeElasticsearchDomainConfigError&gt;&gt; DescribeElasticsearchDomainConfigAsResult(DescribeElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1573,6 +2153,33 @@ catch (ApiException<UpdateDomainConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.UpdateDomainConfigAsResult(new UpdateDomainConfigRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1591,6 +2198,8 @@ catch (ApiException<UpdateDomainConfigError> ex)
 **OnSuccess**: <code>[UpdateDomainConfigResponse](src/AmazonOpensearch/Models/UpdateDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainConfigError](src/AmazonOpensearch/Errors/UpdateDomainConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDomainConfigResponse, UpdateDomainConfigError&gt;&gt; UpdateDomainConfigAsResult(UpdateDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1642,6 +2251,33 @@ catch (ApiException<UpdateElasticsearchDomainConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Config.UpdateElasticsearchDomainConfigAsResult(new UpdateElasticsearchDomainConfigRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateElasticsearchDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1660,6 +2296,8 @@ catch (ApiException<UpdateElasticsearchDomainConfigError> ex)
 **OnSuccess**: <code>[UpdateElasticsearchDomainConfigResponse](src/AmazonOpensearch/Models/UpdateElasticsearchDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateElasticsearchDomainConfigError](src/AmazonOpensearch/Errors/UpdateElasticsearchDomainConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateElasticsearchDomainConfigResponse, UpdateElasticsearchDomainConfigError&gt;&gt; UpdateElasticsearchDomainConfigAsResult(UpdateElasticsearchDomainConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1715,6 +2353,33 @@ catch (ApiException<AddDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSourceApi.AddDataSourceAsResult(new AddDataSourceRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1733,6 +2398,8 @@ catch (ApiException<AddDataSourceError> ex)
 **OnSuccess**: <code>[AddDataSourceResponse](src/AmazonOpensearch/Models/AddDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AddDataSourceError](src/AmazonOpensearch/Errors/AddDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddDataSourceResponse, AddDataSourceError&gt;&gt; AddDataSourceAsResult(AddDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1785,6 +2452,34 @@ catch (ApiException<DeleteDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSourceApi.DeleteDataSourceAsResult(new DeleteDataSourceRequest
+{
+    DomainName = "some example string",
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1803,6 +2498,8 @@ catch (ApiException<DeleteDataSourceError> ex)
 **OnSuccess**: <code>[DeleteDataSourceResponse](src/AmazonOpensearch/Models/DeleteDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteDataSourceError](src/AmazonOpensearch/Errors/DeleteDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDataSourceResponse, DeleteDataSourceError&gt;&gt; DeleteDataSourceAsResult(DeleteDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1855,6 +2552,34 @@ catch (ApiException<GetDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSourceApi.GetDataSourceAsResult(new GetDataSourceRequest
+{
+    DomainName = "some example string",
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1873,6 +2598,8 @@ catch (ApiException<GetDataSourceError> ex)
 **OnSuccess**: <code>[GetDataSourceResponse](src/AmazonOpensearch/Models/GetDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetDataSourceError](src/AmazonOpensearch/Errors/GetDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDataSourceResponse, GetDataSourceError&gt;&gt; GetDataSourceAsResult(GetDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1924,6 +2651,33 @@ catch (ApiException<ListDataSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSourceApi.ListDataSourcesAsResult(new ListDataSourcesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1942,6 +2696,8 @@ catch (ApiException<ListDataSourcesError> ex)
 **OnSuccess**: <code>[ListDataSourcesResponse](src/AmazonOpensearch/Models/ListDataSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDataSourcesError](src/AmazonOpensearch/Errors/ListDataSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataSourcesResponse, ListDataSourcesError&gt;&gt; ListDataSourcesAsResult(ListDataSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1994,6 +2750,34 @@ catch (ApiException<UpdateDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataSourceApi.UpdateDataSourceAsResult(new UpdateDataSourceRequest
+{
+    DomainName = "some example string",
+    Name = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2012,6 +2796,8 @@ catch (ApiException<UpdateDataSourceError> ex)
 **OnSuccess**: <code>[UpdateDataSourceResponse](src/AmazonOpensearch/Models/UpdateDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateDataSourceError](src/AmazonOpensearch/Errors/UpdateDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDataSourceResponse, UpdateDataSourceError&gt;&gt; UpdateDataSourceAsResult(UpdateDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2064,6 +2850,30 @@ catch (ApiException<ListDomainNamesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListDomainNamesAsResult(new ListDomainNamesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainNamesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2082,6 +2892,8 @@ catch (ApiException<ListDomainNamesError> ex)
 **OnSuccess**: <code>[ListDomainNamesResponse](src/AmazonOpensearch/Models/ListDomainNamesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainNamesError](src/AmazonOpensearch/Errors/ListDomainNamesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainNamesResponse, ListDomainNamesError&gt;&gt; ListDomainNamesAsResult(ListDomainNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2130,6 +2942,30 @@ catch (ApiException<ListDomainNames1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListDomainNames1AsResult(new ListDomainNames1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListDomainNamesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2148,6 +2984,8 @@ catch (ApiException<ListDomainNames1Error> ex)
 **OnSuccess**: <code>[EsListDomainNamesResponse](src/AmazonOpensearch/Models/EsListDomainNamesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainNames1Error](src/AmazonOpensearch/Errors/ListDomainNames1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListDomainNamesResponse, ListDomainNames1Error&gt;&gt; ListDomainNames1AsResult(ListDomainNames1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2199,6 +3037,33 @@ catch (ApiException<ListDomainsForPackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListDomainsForPackageAsResult(new ListDomainsForPackageRequest
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainsForPackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2217,6 +3082,8 @@ catch (ApiException<ListDomainsForPackageError> ex)
 **OnSuccess**: <code>[ListDomainsForPackageResponse](src/AmazonOpensearch/Models/ListDomainsForPackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainsForPackageError](src/AmazonOpensearch/Errors/ListDomainsForPackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainsForPackageResponse, ListDomainsForPackageError&gt;&gt; ListDomainsForPackageAsResult(ListDomainsForPackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2268,6 +3135,33 @@ catch (ApiException<ListDomainsForPackage1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListDomainsForPackage1AsResult(new ListDomainsForPackage1Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListDomainsForPackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2286,6 +3180,8 @@ catch (ApiException<ListDomainsForPackage1Error> ex)
 **OnSuccess**: <code>[EsListDomainsForPackageResponse](src/AmazonOpensearch/Models/EsListDomainsForPackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainsForPackage1Error](src/AmazonOpensearch/Errors/ListDomainsForPackage1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListDomainsForPackageResponse, ListDomainsForPackage1Error&gt;&gt; ListDomainsForPackage1AsResult(ListDomainsForPackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2337,6 +3233,33 @@ catch (ApiException<ListPackagesForDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListPackagesForDomainAsResult(new ListPackagesForDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPackagesForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2355,6 +3278,8 @@ catch (ApiException<ListPackagesForDomainError> ex)
 **OnSuccess**: <code>[ListPackagesForDomainResponse](src/AmazonOpensearch/Models/ListPackagesForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPackagesForDomainError](src/AmazonOpensearch/Errors/ListPackagesForDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPackagesForDomainResponse, ListPackagesForDomainError&gt;&gt; ListPackagesForDomainAsResult(ListPackagesForDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2406,6 +3331,33 @@ catch (ApiException<ListPackagesForDomain1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domain.ListPackagesForDomain1AsResult(new ListPackagesForDomain1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListPackagesForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2424,6 +3376,8 @@ catch (ApiException<ListPackagesForDomain1Error> ex)
 **OnSuccess**: <code>[EsListPackagesForDomainResponse](src/AmazonOpensearch/Models/EsListPackagesForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPackagesForDomain1Error](src/AmazonOpensearch/Errors/ListPackagesForDomain1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListPackagesForDomainResponse, ListPackagesForDomain1Error&gt;&gt; ListPackagesForDomain1AsResult(ListPackagesForDomain1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2480,6 +3434,31 @@ catch (ApiException<AcceptInboundCrossClusterSearchConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.AcceptInboundCrossClusterSearchConnectionAsResult(
+    new AcceptInboundCrossClusterSearchConnectionRequest { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AcceptInboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2498,6 +3477,8 @@ catch (ApiException<AcceptInboundCrossClusterSearchConnectionError> ex)
 **OnSuccess**: <code>[AcceptInboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/AcceptInboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AcceptInboundCrossClusterSearchConnectionError](src/AmazonOpensearch/Errors/AcceptInboundCrossClusterSearchConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AcceptInboundCrossClusterSearchConnectionResponse, AcceptInboundCrossClusterSearchConnectionError&gt;&gt; AcceptInboundCrossClusterSearchConnectionAsResult(AcceptInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2549,6 +3530,33 @@ catch (ApiException<AuthorizeVpcEndpointAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.AuthorizeVpcEndpointAccessAsResult(new AuthorizeVpcEndpointAccessRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuthorizeVpcEndpointAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2567,6 +3575,8 @@ catch (ApiException<AuthorizeVpcEndpointAccessError> ex)
 **OnSuccess**: <code>[AuthorizeVpcEndpointAccessResponse](src/AmazonOpensearch/Models/AuthorizeVpcEndpointAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AuthorizeVpcEndpointAccessError](src/AmazonOpensearch/Errors/AuthorizeVpcEndpointAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuthorizeVpcEndpointAccessResponse, AuthorizeVpcEndpointAccessError&gt;&gt; AuthorizeVpcEndpointAccessAsResult(AuthorizeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2618,6 +3628,33 @@ catch (ApiException<AuthorizeVpcEndpointAccess1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.AuthorizeVpcEndpointAccess1AsResult(new AuthorizeVpcEndpointAccess1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AuthorizeVpcEndpointAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2636,6 +3673,8 @@ catch (ApiException<AuthorizeVpcEndpointAccess1Error> ex)
 **OnSuccess**: <code>[AuthorizeVpcEndpointAccessResponse](src/AmazonOpensearch/Models/AuthorizeVpcEndpointAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AuthorizeVpcEndpointAccess1Error](src/AmazonOpensearch/Errors/AuthorizeVpcEndpointAccess1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AuthorizeVpcEndpointAccessResponse, AuthorizeVpcEndpointAccess1Error&gt;&gt; AuthorizeVpcEndpointAccess1AsResult(AuthorizeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2685,6 +3724,31 @@ catch (ApiException<CancelElasticsearchServiceSoftwareUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.CancelElasticsearchServiceSoftwareUpdateAsResult(
+    new CancelElasticsearchServiceSoftwareUpdateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelElasticsearchServiceSoftwareUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2703,6 +3767,8 @@ catch (ApiException<CancelElasticsearchServiceSoftwareUpdateError> ex)
 **OnSuccess**: <code>[CancelElasticsearchServiceSoftwareUpdateResponse](src/AmazonOpensearch/Models/CancelElasticsearchServiceSoftwareUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CancelElasticsearchServiceSoftwareUpdateError](src/AmazonOpensearch/Errors/CancelElasticsearchServiceSoftwareUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelElasticsearchServiceSoftwareUpdateResponse, CancelElasticsearchServiceSoftwareUpdateError&gt;&gt; CancelElasticsearchServiceSoftwareUpdateAsResult(CancelElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2751,6 +3817,30 @@ catch (ApiException<CreateElasticsearchDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.CreateElasticsearchDomainAsResult(new CreateElasticsearchDomainRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateElasticsearchDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2769,6 +3859,8 @@ catch (ApiException<CreateElasticsearchDomainError> ex)
 **OnSuccess**: <code>[CreateElasticsearchDomainResponse](src/AmazonOpensearch/Models/CreateElasticsearchDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateElasticsearchDomainError](src/AmazonOpensearch/Errors/CreateElasticsearchDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateElasticsearchDomainResponse, CreateElasticsearchDomainError&gt;&gt; CreateElasticsearchDomainAsResult(CreateElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2818,6 +3910,31 @@ catch (ApiException<CreateOutboundCrossClusterSearchConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.CreateOutboundCrossClusterSearchConnectionAsResult(
+    new CreateOutboundCrossClusterSearchConnectionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateOutboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2836,6 +3953,8 @@ catch (ApiException<CreateOutboundCrossClusterSearchConnectionError> ex)
 **OnSuccess**: <code>[CreateOutboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/CreateOutboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateOutboundCrossClusterSearchConnectionError](src/AmazonOpensearch/Errors/CreateOutboundCrossClusterSearchConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateOutboundCrossClusterSearchConnectionResponse, CreateOutboundCrossClusterSearchConnectionError&gt;&gt; CreateOutboundCrossClusterSearchConnectionAsResult(CreateOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2884,6 +4003,30 @@ catch (ApiException<CreateVpcEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.CreateVpcEndpointAsResult(new CreateVpcEndpointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2902,6 +4045,8 @@ catch (ApiException<CreateVpcEndpointError> ex)
 **OnSuccess**: <code>[CreateVpcEndpointResponse](src/AmazonOpensearch/Models/CreateVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateVpcEndpointError](src/AmazonOpensearch/Errors/CreateVpcEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVpcEndpointResponse, CreateVpcEndpointError&gt;&gt; CreateVpcEndpointAsResult(CreateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2953,6 +4098,33 @@ catch (ApiException<DeleteElasticsearchDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DeleteElasticsearchDomainAsResult(new DeleteElasticsearchDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteElasticsearchDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2971,6 +4143,8 @@ catch (ApiException<DeleteElasticsearchDomainError> ex)
 **OnSuccess**: <code>[DeleteElasticsearchDomainResponse](src/AmazonOpensearch/Models/DeleteElasticsearchDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteElasticsearchDomainError](src/AmazonOpensearch/Errors/DeleteElasticsearchDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteElasticsearchDomainResponse, DeleteElasticsearchDomainError&gt;&gt; DeleteElasticsearchDomainAsResult(DeleteElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3019,6 +4193,30 @@ catch (ApiException<DeleteElasticsearchServiceRoleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DeleteElasticsearchServiceRoleAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3027,6 +4225,8 @@ catch (ApiException<DeleteElasticsearchServiceRoleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteElasticsearchServiceRoleError](src/AmazonOpensearch/Errors/DeleteElasticsearchServiceRoleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteElasticsearchServiceRoleError&gt;&gt; DeleteElasticsearchServiceRoleAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3079,6 +4279,31 @@ catch (ApiException<DeleteInboundCrossClusterSearchConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DeleteInboundCrossClusterSearchConnectionAsResult(
+    new DeleteInboundCrossClusterSearchConnectionRequest { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteInboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3097,6 +4322,8 @@ catch (ApiException<DeleteInboundCrossClusterSearchConnectionError> ex)
 **OnSuccess**: <code>[DeleteInboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/DeleteInboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteInboundCrossClusterSearchConnectionError](src/AmazonOpensearch/Errors/DeleteInboundCrossClusterSearchConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteInboundCrossClusterSearchConnectionResponse, DeleteInboundCrossClusterSearchConnectionError&gt;&gt; DeleteInboundCrossClusterSearchConnectionAsResult(DeleteInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3149,6 +4376,31 @@ catch (ApiException<DeleteOutboundCrossClusterSearchConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DeleteOutboundCrossClusterSearchConnectionAsResult(
+    new DeleteOutboundCrossClusterSearchConnectionRequest { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteOutboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3167,6 +4419,8 @@ catch (ApiException<DeleteOutboundCrossClusterSearchConnectionError> ex)
 **OnSuccess**: <code>[DeleteOutboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/DeleteOutboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteOutboundCrossClusterSearchConnectionError](src/AmazonOpensearch/Errors/DeleteOutboundCrossClusterSearchConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteOutboundCrossClusterSearchConnectionResponse, DeleteOutboundCrossClusterSearchConnectionError&gt;&gt; DeleteOutboundCrossClusterSearchConnectionAsResult(DeleteOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3218,6 +4472,33 @@ catch (ApiException<DeleteVpcEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DeleteVpcEndpointAsResult(new DeleteVpcEndpointRequest
+{
+    VpcEndpointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3236,6 +4517,8 @@ catch (ApiException<DeleteVpcEndpointError> ex)
 **OnSuccess**: <code>[DeleteVpcEndpointResponse](src/AmazonOpensearch/Models/DeleteVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteVpcEndpointError](src/AmazonOpensearch/Errors/DeleteVpcEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVpcEndpointResponse, DeleteVpcEndpointError&gt;&gt; DeleteVpcEndpointAsResult(DeleteVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3287,6 +4570,33 @@ catch (ApiException<DescribeDomainAutoTunesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeDomainAutoTunesAsResult(new DescribeDomainAutoTunesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainAutoTunesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3305,6 +4615,8 @@ catch (ApiException<DescribeDomainAutoTunesError> ex)
 **OnSuccess**: <code>[DescribeDomainAutoTunesResponse](src/AmazonOpensearch/Models/DescribeDomainAutoTunesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainAutoTunesError](src/AmazonOpensearch/Errors/DescribeDomainAutoTunesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainAutoTunesResponse, DescribeDomainAutoTunesError&gt;&gt; DescribeDomainAutoTunesAsResult(DescribeDomainAutoTunesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3356,6 +4668,33 @@ catch (ApiException<DescribeDomainAutoTunes1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeDomainAutoTunes1AsResult(new DescribeDomainAutoTunes1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsDescribeDomainAutoTunesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3374,6 +4713,8 @@ catch (ApiException<DescribeDomainAutoTunes1Error> ex)
 **OnSuccess**: <code>[EsDescribeDomainAutoTunesResponse](src/AmazonOpensearch/Models/EsDescribeDomainAutoTunesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainAutoTunes1Error](src/AmazonOpensearch/Errors/DescribeDomainAutoTunes1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsDescribeDomainAutoTunesResponse, DescribeDomainAutoTunes1Error&gt;&gt; DescribeDomainAutoTunes1AsResult(DescribeDomainAutoTunes1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3425,6 +4766,33 @@ catch (ApiException<DescribeDomainChangeProgressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeDomainChangeProgressAsResult(new DescribeDomainChangeProgressRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainChangeProgressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3443,6 +4811,8 @@ catch (ApiException<DescribeDomainChangeProgressError> ex)
 **OnSuccess**: <code>[DescribeDomainChangeProgressResponse](src/AmazonOpensearch/Models/DescribeDomainChangeProgressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainChangeProgressError](src/AmazonOpensearch/Errors/DescribeDomainChangeProgressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainChangeProgressResponse, DescribeDomainChangeProgressError&gt;&gt; DescribeDomainChangeProgressAsResult(DescribeDomainChangeProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3494,6 +4864,33 @@ catch (ApiException<DescribeDomainChangeProgress1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeDomainChangeProgress1AsResult(new DescribeDomainChangeProgress1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainChangeProgressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3512,6 +4909,8 @@ catch (ApiException<DescribeDomainChangeProgress1Error> ex)
 **OnSuccess**: <code>[DescribeDomainChangeProgressResponse](src/AmazonOpensearch/Models/DescribeDomainChangeProgressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainChangeProgress1Error](src/AmazonOpensearch/Errors/DescribeDomainChangeProgress1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainChangeProgressResponse, DescribeDomainChangeProgress1Error&gt;&gt; DescribeDomainChangeProgress1AsResult(DescribeDomainChangeProgress1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3563,6 +4962,33 @@ catch (ApiException<DescribeElasticsearchDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeElasticsearchDomainAsResult(new DescribeElasticsearchDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeElasticsearchDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3581,6 +5007,8 @@ catch (ApiException<DescribeElasticsearchDomainError> ex)
 **OnSuccess**: <code>[DescribeElasticsearchDomainResponse](src/AmazonOpensearch/Models/DescribeElasticsearchDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeElasticsearchDomainError](src/AmazonOpensearch/Errors/DescribeElasticsearchDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeElasticsearchDomainResponse, DescribeElasticsearchDomainError&gt;&gt; DescribeElasticsearchDomainAsResult(DescribeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3632,6 +5060,33 @@ catch (ApiException<DescribeElasticsearchDomainConfig2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeElasticsearchDomainConfig2AsResult(new DescribeElasticsearchDomainConfig2Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeElasticsearchDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3650,6 +5105,8 @@ catch (ApiException<DescribeElasticsearchDomainConfig2Error> ex)
 **OnSuccess**: <code>[DescribeElasticsearchDomainConfigResponse](src/AmazonOpensearch/Models/DescribeElasticsearchDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeElasticsearchDomainConfig2Error](src/AmazonOpensearch/Errors/DescribeElasticsearchDomainConfig2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeElasticsearchDomainConfigResponse, DescribeElasticsearchDomainConfig2Error&gt;&gt; DescribeElasticsearchDomainConfig2AsResult(DescribeElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3698,6 +5155,30 @@ catch (ApiException<DescribeElasticsearchDomainsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeElasticsearchDomainsAsResult(new DescribeElasticsearchDomainsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeElasticsearchDomainsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3716,6 +5197,8 @@ catch (ApiException<DescribeElasticsearchDomainsError> ex)
 **OnSuccess**: <code>[DescribeElasticsearchDomainsResponse](src/AmazonOpensearch/Models/DescribeElasticsearchDomainsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeElasticsearchDomainsError](src/AmazonOpensearch/Errors/DescribeElasticsearchDomainsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeElasticsearchDomainsResponse, DescribeElasticsearchDomainsError&gt;&gt; DescribeElasticsearchDomainsAsResult(DescribeElasticsearchDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3769,6 +5252,35 @@ catch (ApiException<DescribeElasticsearchInstanceTypeLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeElasticsearchInstanceTypeLimitsAsResult(
+    new DescribeElasticsearchInstanceTypeLimitsRequest
+    {
+        InstanceType = InstanceTypeDescribeElasticsearchInstanceTypeLimits.M3MediumElasticsearch,
+        ElasticsearchVersion = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeElasticsearchInstanceTypeLimitsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3787,6 +5299,8 @@ catch (ApiException<DescribeElasticsearchInstanceTypeLimitsError> ex)
 **OnSuccess**: <code>[DescribeElasticsearchInstanceTypeLimitsResponse](src/AmazonOpensearch/Models/DescribeElasticsearchInstanceTypeLimitsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeElasticsearchInstanceTypeLimitsError](src/AmazonOpensearch/Errors/DescribeElasticsearchInstanceTypeLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeElasticsearchInstanceTypeLimitsResponse, DescribeElasticsearchInstanceTypeLimitsError&gt;&gt; DescribeElasticsearchInstanceTypeLimitsAsResult(DescribeElasticsearchInstanceTypeLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3836,6 +5350,31 @@ catch (ApiException<DescribeInboundCrossClusterSearchConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeInboundCrossClusterSearchConnectionsAsResult(
+    new DescribeInboundCrossClusterSearchConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInboundCrossClusterSearchConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3854,6 +5393,8 @@ catch (ApiException<DescribeInboundCrossClusterSearchConnectionsError> ex)
 **OnSuccess**: <code>[DescribeInboundCrossClusterSearchConnectionsResponse](src/AmazonOpensearch/Models/DescribeInboundCrossClusterSearchConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeInboundCrossClusterSearchConnectionsError](src/AmazonOpensearch/Errors/DescribeInboundCrossClusterSearchConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInboundCrossClusterSearchConnectionsResponse, DescribeInboundCrossClusterSearchConnectionsError&gt;&gt; DescribeInboundCrossClusterSearchConnectionsAsResult(DescribeInboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3903,6 +5444,31 @@ catch (ApiException<DescribeOutboundCrossClusterSearchConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeOutboundCrossClusterSearchConnectionsAsResult(
+    new DescribeOutboundCrossClusterSearchConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOutboundCrossClusterSearchConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3921,6 +5487,8 @@ catch (ApiException<DescribeOutboundCrossClusterSearchConnectionsError> ex)
 **OnSuccess**: <code>[DescribeOutboundCrossClusterSearchConnectionsResponse](src/AmazonOpensearch/Models/DescribeOutboundCrossClusterSearchConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeOutboundCrossClusterSearchConnectionsError](src/AmazonOpensearch/Errors/DescribeOutboundCrossClusterSearchConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOutboundCrossClusterSearchConnectionsResponse, DescribeOutboundCrossClusterSearchConnectionsError&gt;&gt; DescribeOutboundCrossClusterSearchConnectionsAsResult(DescribeOutboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3970,6 +5538,31 @@ catch (ApiException<DescribeReservedElasticsearchInstanceOfferingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeReservedElasticsearchInstanceOfferingsAsResult(
+    new DescribeReservedElasticsearchInstanceOfferingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReservedElasticsearchInstanceOfferingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3988,6 +5581,8 @@ catch (ApiException<DescribeReservedElasticsearchInstanceOfferingsError> ex)
 **OnSuccess**: <code>[DescribeReservedElasticsearchInstanceOfferingsResponse](src/AmazonOpensearch/Models/DescribeReservedElasticsearchInstanceOfferingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedElasticsearchInstanceOfferingsError](src/AmazonOpensearch/Errors/DescribeReservedElasticsearchInstanceOfferingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReservedElasticsearchInstanceOfferingsResponse, DescribeReservedElasticsearchInstanceOfferingsError&gt;&gt; DescribeReservedElasticsearchInstanceOfferingsAsResult(DescribeReservedElasticsearchInstanceOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4037,6 +5632,31 @@ catch (ApiException<DescribeReservedElasticsearchInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeReservedElasticsearchInstancesAsResult(
+    new DescribeReservedElasticsearchInstancesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReservedElasticsearchInstancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4055,6 +5675,8 @@ catch (ApiException<DescribeReservedElasticsearchInstancesError> ex)
 **OnSuccess**: <code>[DescribeReservedElasticsearchInstancesResponse](src/AmazonOpensearch/Models/DescribeReservedElasticsearchInstancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedElasticsearchInstancesError](src/AmazonOpensearch/Errors/DescribeReservedElasticsearchInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReservedElasticsearchInstancesResponse, DescribeReservedElasticsearchInstancesError&gt;&gt; DescribeReservedElasticsearchInstancesAsResult(DescribeReservedElasticsearchInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4103,6 +5725,30 @@ catch (ApiException<DescribeVpcEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.DescribeVpcEndpointsAsResult(new DescribeVpcEndpointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVpcEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4121,6 +5767,8 @@ catch (ApiException<DescribeVpcEndpointsError> ex)
 **OnSuccess**: <code>[DescribeVpcEndpointsResponse](src/AmazonOpensearch/Models/DescribeVpcEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeVpcEndpointsError](src/AmazonOpensearch/Errors/DescribeVpcEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVpcEndpointsResponse, DescribeVpcEndpointsError&gt;&gt; DescribeVpcEndpointsAsResult(DescribeVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4169,6 +5817,31 @@ catch (ApiException<GetCompatibleElasticsearchVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.GetCompatibleElasticsearchVersionsAsResult(
+    new GetCompatibleElasticsearchVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCompatibleElasticsearchVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4187,6 +5860,8 @@ catch (ApiException<GetCompatibleElasticsearchVersionsError> ex)
 **OnSuccess**: <code>[GetCompatibleElasticsearchVersionsResponse](src/AmazonOpensearch/Models/GetCompatibleElasticsearchVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetCompatibleElasticsearchVersionsError](src/AmazonOpensearch/Errors/GetCompatibleElasticsearchVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCompatibleElasticsearchVersionsResponse, GetCompatibleElasticsearchVersionsError&gt;&gt; GetCompatibleElasticsearchVersionsAsResult(GetCompatibleElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4238,6 +5913,33 @@ catch (ApiException<GetUpgradeHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.GetUpgradeHistoryAsResult(new GetUpgradeHistoryRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUpgradeHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4256,6 +5958,8 @@ catch (ApiException<GetUpgradeHistoryError> ex)
 **OnSuccess**: <code>[GetUpgradeHistoryResponse](src/AmazonOpensearch/Models/GetUpgradeHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetUpgradeHistoryError](src/AmazonOpensearch/Errors/GetUpgradeHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUpgradeHistoryResponse, GetUpgradeHistoryError&gt;&gt; GetUpgradeHistoryAsResult(GetUpgradeHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4307,6 +6011,33 @@ catch (ApiException<GetUpgradeHistory1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.GetUpgradeHistory1AsResult(new GetUpgradeHistory1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsGetUpgradeHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4325,6 +6056,8 @@ catch (ApiException<GetUpgradeHistory1Error> ex)
 **OnSuccess**: <code>[EsGetUpgradeHistoryResponse](src/AmazonOpensearch/Models/EsGetUpgradeHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetUpgradeHistory1Error](src/AmazonOpensearch/Errors/GetUpgradeHistory1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsGetUpgradeHistoryResponse, GetUpgradeHistory1Error&gt;&gt; GetUpgradeHistory1AsResult(GetUpgradeHistory1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4373,6 +6106,33 @@ catch (ApiException<GetUpgradeStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.GetUpgradeStatusAsResult(new GetUpgradeStatusRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetUpgradeStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4391,6 +6151,8 @@ catch (ApiException<GetUpgradeStatusError> ex)
 **OnSuccess**: <code>[GetUpgradeStatusResponse](src/AmazonOpensearch/Models/GetUpgradeStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetUpgradeStatusError](src/AmazonOpensearch/Errors/GetUpgradeStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetUpgradeStatusResponse, GetUpgradeStatusError&gt;&gt; GetUpgradeStatusAsResult(GetUpgradeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4442,6 +6204,33 @@ catch (ApiException<GetUpgradeStatus1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.GetUpgradeStatus1AsResult(new GetUpgradeStatus1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsGetUpgradeStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4460,6 +6249,8 @@ catch (ApiException<GetUpgradeStatus1Error> ex)
 **OnSuccess**: <code>[EsGetUpgradeStatusResponse](src/AmazonOpensearch/Models/EsGetUpgradeStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetUpgradeStatus1Error](src/AmazonOpensearch/Errors/GetUpgradeStatus1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsGetUpgradeStatusResponse, GetUpgradeStatus1Error&gt;&gt; GetUpgradeStatus1AsResult(GetUpgradeStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4511,6 +6302,33 @@ catch (ApiException<ListElasticsearchInstanceTypesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListElasticsearchInstanceTypesAsResult(new ListElasticsearchInstanceTypesRequest
+{
+    ElasticsearchVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListElasticsearchInstanceTypesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4529,6 +6347,8 @@ catch (ApiException<ListElasticsearchInstanceTypesError> ex)
 **OnSuccess**: <code>[ListElasticsearchInstanceTypesResponse](src/AmazonOpensearch/Models/ListElasticsearchInstanceTypesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListElasticsearchInstanceTypesError](src/AmazonOpensearch/Errors/ListElasticsearchInstanceTypesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListElasticsearchInstanceTypesResponse, ListElasticsearchInstanceTypesError&gt;&gt; ListElasticsearchInstanceTypesAsResult(ListElasticsearchInstanceTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4577,6 +6397,30 @@ catch (ApiException<ListElasticsearchVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListElasticsearchVersionsAsResult(new ListElasticsearchVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListElasticsearchVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4595,6 +6439,8 @@ catch (ApiException<ListElasticsearchVersionsError> ex)
 **OnSuccess**: <code>[ListElasticsearchVersionsResponse](src/AmazonOpensearch/Models/ListElasticsearchVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListElasticsearchVersionsError](src/AmazonOpensearch/Errors/ListElasticsearchVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListElasticsearchVersionsResponse, ListElasticsearchVersionsError&gt;&gt; ListElasticsearchVersionsAsResult(ListElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4646,6 +6492,33 @@ catch (ApiException<ListVpcEndpointAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListVpcEndpointAccessAsResult(new ListVpcEndpointAccessRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVpcEndpointAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4664,6 +6537,8 @@ catch (ApiException<ListVpcEndpointAccessError> ex)
 **OnSuccess**: <code>[ListVpcEndpointAccessResponse](src/AmazonOpensearch/Models/ListVpcEndpointAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpointAccessError](src/AmazonOpensearch/Errors/ListVpcEndpointAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVpcEndpointAccessResponse, ListVpcEndpointAccessError&gt;&gt; ListVpcEndpointAccessAsResult(ListVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4715,6 +6590,33 @@ catch (ApiException<ListVpcEndpointAccess1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListVpcEndpointAccess1AsResult(new ListVpcEndpointAccess1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListVpcEndpointAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4733,6 +6635,8 @@ catch (ApiException<ListVpcEndpointAccess1Error> ex)
 **OnSuccess**: <code>[EsListVpcEndpointAccessResponse](src/AmazonOpensearch/Models/EsListVpcEndpointAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpointAccess1Error](src/AmazonOpensearch/Errors/ListVpcEndpointAccess1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListVpcEndpointAccessResponse, ListVpcEndpointAccess1Error&gt;&gt; ListVpcEndpointAccess1AsResult(ListVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4781,6 +6685,30 @@ catch (ApiException<ListVpcEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListVpcEndpointsAsResult(new ListVpcEndpointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListVpcEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4799,6 +6727,8 @@ catch (ApiException<ListVpcEndpointsError> ex)
 **OnSuccess**: <code>[EsListVpcEndpointsResponse](src/AmazonOpensearch/Models/EsListVpcEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpointsError](src/AmazonOpensearch/Errors/ListVpcEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListVpcEndpointsResponse, ListVpcEndpointsError&gt;&gt; ListVpcEndpointsAsResult(ListVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4850,6 +6780,33 @@ catch (ApiException<ListVpcEndpointsForDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListVpcEndpointsForDomainAsResult(new ListVpcEndpointsForDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVpcEndpointsForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4868,6 +6825,8 @@ catch (ApiException<ListVpcEndpointsForDomainError> ex)
 **OnSuccess**: <code>[ListVpcEndpointsForDomainResponse](src/AmazonOpensearch/Models/ListVpcEndpointsForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpointsForDomainError](src/AmazonOpensearch/Errors/ListVpcEndpointsForDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVpcEndpointsForDomainResponse, ListVpcEndpointsForDomainError&gt;&gt; ListVpcEndpointsForDomainAsResult(ListVpcEndpointsForDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4919,6 +6878,33 @@ catch (ApiException<ListVpcEndpointsForDomain1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.ListVpcEndpointsForDomain1AsResult(new ListVpcEndpointsForDomain1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListVpcEndpointsForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4937,6 +6923,8 @@ catch (ApiException<ListVpcEndpointsForDomain1Error> ex)
 **OnSuccess**: <code>[EsListVpcEndpointsForDomainResponse](src/AmazonOpensearch/Models/EsListVpcEndpointsForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpointsForDomain1Error](src/AmazonOpensearch/Errors/ListVpcEndpointsForDomain1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListVpcEndpointsForDomainResponse, ListVpcEndpointsForDomain1Error&gt;&gt; ListVpcEndpointsForDomain1AsResult(ListVpcEndpointsForDomain1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4986,6 +6974,31 @@ catch (ApiException<PurchaseReservedElasticsearchInstanceOfferingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.PurchaseReservedElasticsearchInstanceOfferingAsResult(
+    new PurchaseReservedElasticsearchInstanceOfferingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PurchaseReservedElasticsearchInstanceOfferingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5004,6 +7017,8 @@ catch (ApiException<PurchaseReservedElasticsearchInstanceOfferingError> ex)
 **OnSuccess**: <code>[PurchaseReservedElasticsearchInstanceOfferingResponse](src/AmazonOpensearch/Models/PurchaseReservedElasticsearchInstanceOfferingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[PurchaseReservedElasticsearchInstanceOfferingError](src/AmazonOpensearch/Errors/PurchaseReservedElasticsearchInstanceOfferingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PurchaseReservedElasticsearchInstanceOfferingResponse, PurchaseReservedElasticsearchInstanceOfferingError&gt;&gt; PurchaseReservedElasticsearchInstanceOfferingAsResult(PurchaseReservedElasticsearchInstanceOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5056,6 +7071,31 @@ catch (ApiException<RejectInboundCrossClusterSearchConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.RejectInboundCrossClusterSearchConnectionAsResult(
+    new RejectInboundCrossClusterSearchConnectionRequest { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RejectInboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5074,6 +7114,8 @@ catch (ApiException<RejectInboundCrossClusterSearchConnectionError> ex)
 **OnSuccess**: <code>[RejectInboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/RejectInboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RejectInboundCrossClusterSearchConnectionError](src/AmazonOpensearch/Errors/RejectInboundCrossClusterSearchConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RejectInboundCrossClusterSearchConnectionResponse, RejectInboundCrossClusterSearchConnectionError&gt;&gt; RejectInboundCrossClusterSearchConnectionAsResult(RejectInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5125,6 +7167,33 @@ catch (ApiException<RevokeVpcEndpointAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.RevokeVpcEndpointAccessAsResult(new RevokeVpcEndpointAccessRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5143,6 +7212,8 @@ catch (ApiException<RevokeVpcEndpointAccessError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RevokeVpcEndpointAccessError](src/AmazonOpensearch/Errors/RevokeVpcEndpointAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RevokeVpcEndpointAccessError&gt;&gt; RevokeVpcEndpointAccessAsResult(RevokeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5194,6 +7265,33 @@ catch (ApiException<RevokeVpcEndpointAccess1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.RevokeVpcEndpointAccess1AsResult(new RevokeVpcEndpointAccess1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5212,6 +7310,8 @@ catch (ApiException<RevokeVpcEndpointAccess1Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RevokeVpcEndpointAccess1Error](src/AmazonOpensearch/Errors/RevokeVpcEndpointAccess1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, RevokeVpcEndpointAccess1Error&gt;&gt; RevokeVpcEndpointAccess1AsResult(RevokeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5261,6 +7361,31 @@ catch (ApiException<StartElasticsearchServiceSoftwareUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.StartElasticsearchServiceSoftwareUpdateAsResult(
+    new StartElasticsearchServiceSoftwareUpdateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartElasticsearchServiceSoftwareUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5279,6 +7404,8 @@ catch (ApiException<StartElasticsearchServiceSoftwareUpdateError> ex)
 **OnSuccess**: <code>[StartElasticsearchServiceSoftwareUpdateResponse](src/AmazonOpensearch/Models/StartElasticsearchServiceSoftwareUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StartElasticsearchServiceSoftwareUpdateError](src/AmazonOpensearch/Errors/StartElasticsearchServiceSoftwareUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartElasticsearchServiceSoftwareUpdateResponse, StartElasticsearchServiceSoftwareUpdateError&gt;&gt; StartElasticsearchServiceSoftwareUpdateAsResult(StartElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5330,6 +7457,33 @@ catch (ApiException<UpdateElasticsearchDomainConfig2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.UpdateElasticsearchDomainConfig2AsResult(new UpdateElasticsearchDomainConfig2Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateElasticsearchDomainConfigResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5348,6 +7502,8 @@ catch (ApiException<UpdateElasticsearchDomainConfig2Error> ex)
 **OnSuccess**: <code>[UpdateElasticsearchDomainConfigResponse](src/AmazonOpensearch/Models/UpdateElasticsearchDomainConfigResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateElasticsearchDomainConfig2Error](src/AmazonOpensearch/Errors/UpdateElasticsearchDomainConfig2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateElasticsearchDomainConfigResponse, UpdateElasticsearchDomainConfig2Error&gt;&gt; UpdateElasticsearchDomainConfig2AsResult(UpdateElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5396,6 +7552,30 @@ catch (ApiException<UpdateVpcEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.UpdateVpcEndpointAsResult(new UpdateVpcEndpointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5414,6 +7594,8 @@ catch (ApiException<UpdateVpcEndpointError> ex)
 **OnSuccess**: <code>[UpdateVpcEndpointResponse](src/AmazonOpensearch/Models/UpdateVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateVpcEndpointError](src/AmazonOpensearch/Errors/UpdateVpcEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateVpcEndpointResponse, UpdateVpcEndpointError&gt;&gt; UpdateVpcEndpointAsResult(UpdateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5462,6 +7644,30 @@ catch (ApiException<UpgradeElasticsearchDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Es.UpgradeElasticsearchDomainAsResult(new UpgradeElasticsearchDomainRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpgradeElasticsearchDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5480,6 +7686,8 @@ catch (ApiException<UpgradeElasticsearchDomainError> ex)
 **OnSuccess**: <code>[UpgradeElasticsearchDomainResponse](src/AmazonOpensearch/Models/UpgradeElasticsearchDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpgradeElasticsearchDomainError](src/AmazonOpensearch/Errors/UpgradeElasticsearchDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpgradeElasticsearchDomainResponse, UpgradeElasticsearchDomainError&gt;&gt; UpgradeElasticsearchDomainAsResult(UpgradeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5535,6 +7743,33 @@ catch (ApiException<CreateIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.CreateIndexAsResult(new CreateIndexOperationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIndexResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5553,6 +7788,8 @@ catch (ApiException<CreateIndexError> ex)
 **OnSuccess**: <code>[CreateIndexResponse](src/AmazonOpensearch/Models/CreateIndexResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateIndexError](src/AmazonOpensearch/Errors/CreateIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIndexResponse, CreateIndexError&gt;&gt; CreateIndexAsResult(CreateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5604,6 +7841,30 @@ catch (ApiException<CreateIndexAmazonOpenSearchServiceIndexApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.CreateIndexAmazonOpenSearchServiceIndexApiAsResult(
+    new CreateIndexAmazonOpenSearchServiceIndexApiRequest
+    {
+        XAmzTarget = XAmzTargetAmazonOpenSearchServiceIndexApi.OpenSearchServerlessCreateIndex,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5622,6 +7883,8 @@ catch (ApiException<CreateIndexAmazonOpenSearchServiceIndexApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateIndexAmazonOpenSearchServiceIndexApiError](src/AmazonOpensearch/Errors/CreateIndexAmazonOpenSearchServiceIndexApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateIndexAmazonOpenSearchServiceIndexApiError&gt;&gt; CreateIndexAmazonOpenSearchServiceIndexApiAsResult(CreateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5674,6 +7937,34 @@ catch (ApiException<DeleteIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.DeleteIndexAsResult(new DeleteIndexOperationRequest
+{
+    DomainName = "some example string",
+    IndexName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteIndexResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5692,6 +7983,8 @@ catch (ApiException<DeleteIndexError> ex)
 **OnSuccess**: <code>[DeleteIndexResponse](src/AmazonOpensearch/Models/DeleteIndexResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteIndexError](src/AmazonOpensearch/Errors/DeleteIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteIndexResponse, DeleteIndexError&gt;&gt; DeleteIndexAsResult(DeleteIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5743,6 +8036,30 @@ catch (ApiException<DeleteIndexAmazonOpenSearchServiceIndexApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.DeleteIndexAmazonOpenSearchServiceIndexApiAsResult(
+    new DeleteIndexAmazonOpenSearchServiceIndexApiRequest
+    {
+        XAmzTarget = XAmzTargetDeleteIndex.OpenSearchServerlessDeleteIndex,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5761,6 +8078,8 @@ catch (ApiException<DeleteIndexAmazonOpenSearchServiceIndexApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteIndexAmazonOpenSearchServiceIndexApiError](src/AmazonOpensearch/Errors/DeleteIndexAmazonOpenSearchServiceIndexApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIndexAmazonOpenSearchServiceIndexApiError&gt;&gt; DeleteIndexAmazonOpenSearchServiceIndexApiAsResult(DeleteIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5813,6 +8132,34 @@ catch (ApiException<GetIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.GetIndexAsResult(new GetIndexOperationRequest
+{
+    DomainName = "some example string",
+    IndexName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIndexResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5831,6 +8178,8 @@ catch (ApiException<GetIndexError> ex)
 **OnSuccess**: <code>[GetIndexResponse](src/AmazonOpensearch/Models/GetIndexResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetIndexError](src/AmazonOpensearch/Errors/GetIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIndexResponse, GetIndexError&gt;&gt; GetIndexAsResult(GetIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5881,6 +8230,30 @@ catch (ApiException<GetIndexAmazonOpenSearchServiceIndexApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.GetIndexAmazonOpenSearchServiceIndexApiAsResult(
+    new GetIndexAmazonOpenSearchServiceIndexApiRequest
+    {
+        XAmzTarget = XAmzTargetGetIndex.OpenSearchServerlessGetIndex,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5899,6 +8272,8 @@ catch (ApiException<GetIndexAmazonOpenSearchServiceIndexApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetIndexAmazonOpenSearchServiceIndexApiError](src/AmazonOpensearch/Errors/GetIndexAmazonOpenSearchServiceIndexApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetIndexAmazonOpenSearchServiceIndexApiError&gt;&gt; GetIndexAmazonOpenSearchServiceIndexApiAsResult(GetIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5951,6 +8326,34 @@ catch (ApiException<UpdateIndexError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.UpdateIndexAsResult(new UpdateIndexOperationRequest
+{
+    DomainName = "some example string",
+    IndexName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateIndexResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5969,6 +8372,8 @@ catch (ApiException<UpdateIndexError> ex)
 **OnSuccess**: <code>[UpdateIndexResponse](src/AmazonOpensearch/Models/UpdateIndexResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateIndexError](src/AmazonOpensearch/Errors/UpdateIndexError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateIndexResponse, UpdateIndexError&gt;&gt; UpdateIndexAsResult(UpdateIndexOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6020,6 +8425,30 @@ catch (ApiException<UpdateIndexAmazonOpenSearchServiceIndexApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IndexApi.UpdateIndexAmazonOpenSearchServiceIndexApiAsResult(
+    new UpdateIndexAmazonOpenSearchServiceIndexApiRequest
+    {
+        XAmzTarget = XAmzTargetUpdateIndex.OpenSearchServerlessUpdateIndex,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6038,6 +8467,8 @@ catch (ApiException<UpdateIndexAmazonOpenSearchServiceIndexApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateIndexAmazonOpenSearchServiceIndexApiError](src/AmazonOpensearch/Errors/UpdateIndexAmazonOpenSearchServiceIndexApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateIndexAmazonOpenSearchServiceIndexApiError&gt;&gt; UpdateIndexAmazonOpenSearchServiceIndexApiAsResult(UpdateIndexAmazonOpenSearchServiceIndexApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6092,6 +8523,29 @@ catch (ApiException<CancelIngestionJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionJob.CancelIngestionJobAsResult(new CancelIngestionJobOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceIngestionJobApi.OpenSearchServerlessCancelIngestionJob,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6110,6 +8564,8 @@ catch (ApiException<CancelIngestionJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CancelIngestionJobError](src/AmazonOpensearch/Errors/CancelIngestionJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelIngestionJobError&gt;&gt; CancelIngestionJobAsResult(CancelIngestionJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6160,6 +8616,29 @@ catch (ApiException<CreateIngestionJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionJob.CreateIngestionJobAsResult(new CreateIngestionJobOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateIngestionJob.OpenSearchServerlessCreateIngestionJob,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6178,6 +8657,8 @@ catch (ApiException<CreateIngestionJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateIngestionJobError](src/AmazonOpensearch/Errors/CreateIngestionJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateIngestionJobError&gt;&gt; CreateIngestionJobAsResult(CreateIngestionJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6228,6 +8709,29 @@ catch (ApiException<GetIngestionJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionJob.GetIngestionJobAsResult(new GetIngestionJobOperationRequest
+{
+    XAmzTarget = XAmzTargetGetIngestionJob.OpenSearchServerlessGetIngestionJob,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6246,6 +8750,8 @@ catch (ApiException<GetIngestionJobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetIngestionJobError](src/AmazonOpensearch/Errors/GetIngestionJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetIngestionJobError&gt;&gt; GetIngestionJobAsResult(GetIngestionJobOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6296,6 +8802,29 @@ catch (ApiException<ListIngestionJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionJob.ListIngestionJobsAsResult(new ListIngestionJobsOperationRequest
+{
+    XAmzTarget = XAmzTargetListIngestionJobs.OpenSearchServerlessListIngestionJobs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6314,6 +8843,8 @@ catch (ApiException<ListIngestionJobsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListIngestionJobsError](src/AmazonOpensearch/Errors/ListIngestionJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListIngestionJobsError&gt;&gt; ListIngestionJobsAsResult(ListIngestionJobsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6368,6 +8899,29 @@ catch (ApiException<CreateIngestionStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionStream.CreateIngestionStreamAsResult(new CreateIngestionStreamOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceIngestionStreamApi.OpenSearchServerlessCreateIngestionStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6386,6 +8940,8 @@ catch (ApiException<CreateIngestionStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateIngestionStreamError](src/AmazonOpensearch/Errors/CreateIngestionStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateIngestionStreamError&gt;&gt; CreateIngestionStreamAsResult(CreateIngestionStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6436,6 +8992,29 @@ catch (ApiException<DeleteIngestionStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionStream.DeleteIngestionStreamAsResult(new DeleteIngestionStreamOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteIngestionStream.OpenSearchServerlessDeleteIngestionStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6454,6 +9033,8 @@ catch (ApiException<DeleteIngestionStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteIngestionStreamError](src/AmazonOpensearch/Errors/DeleteIngestionStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteIngestionStreamError&gt;&gt; DeleteIngestionStreamAsResult(DeleteIngestionStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6504,6 +9085,29 @@ catch (ApiException<GetIngestionStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionStream.GetIngestionStreamAsResult(new GetIngestionStreamOperationRequest
+{
+    XAmzTarget = XAmzTargetGetIngestionStream.OpenSearchServerlessGetIngestionStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6522,6 +9126,8 @@ catch (ApiException<GetIngestionStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetIngestionStreamError](src/AmazonOpensearch/Errors/GetIngestionStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetIngestionStreamError&gt;&gt; GetIngestionStreamAsResult(GetIngestionStreamOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6572,6 +9178,29 @@ catch (ApiException<ListIngestionStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.IngestionStream.ListIngestionStreamsAsResult(new ListIngestionStreamsOperationRequest
+{
+    XAmzTarget = XAmzTargetListIngestionStreams.OpenSearchServerlessListIngestionStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6590,6 +9219,8 @@ catch (ApiException<ListIngestionStreamsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListIngestionStreamsError](src/AmazonOpensearch/Errors/ListIngestionStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListIngestionStreamsError&gt;&gt; ListIngestionStreamsAsResult(ListIngestionStreamsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6644,6 +9275,29 @@ catch (ApiException<BatchGetLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicy.BatchGetLifecyclePolicyAsResult(new BatchGetLifecyclePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceLifecyclePolicyApi.OpenSearchServerlessBatchGetLifecyclePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6662,6 +9316,8 @@ catch (ApiException<BatchGetLifecyclePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[BatchGetLifecyclePolicyError](src/AmazonOpensearch/Errors/BatchGetLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetLifecyclePolicyError&gt;&gt; BatchGetLifecyclePolicyAsResult(BatchGetLifecyclePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6712,6 +9368,29 @@ catch (ApiException<CreateLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicy.CreateLifecyclePolicyAsResult(new CreateLifecyclePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateLifecyclePolicy.OpenSearchServerlessCreateLifecyclePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6730,6 +9409,8 @@ catch (ApiException<CreateLifecyclePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateLifecyclePolicyError](src/AmazonOpensearch/Errors/CreateLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLifecyclePolicyError&gt;&gt; CreateLifecyclePolicyAsResult(CreateLifecyclePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6780,6 +9461,29 @@ catch (ApiException<DeleteLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicy.DeleteLifecyclePolicyAsResult(new DeleteLifecyclePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLifecyclePolicy.OpenSearchServerlessDeleteLifecyclePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6798,6 +9502,8 @@ catch (ApiException<DeleteLifecyclePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteLifecyclePolicyError](src/AmazonOpensearch/Errors/DeleteLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLifecyclePolicyError&gt;&gt; DeleteLifecyclePolicyAsResult(DeleteLifecyclePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6848,6 +9554,29 @@ catch (ApiException<ListLifecyclePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicy.ListLifecyclePoliciesAsResult(new ListLifecyclePoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetListLifecyclePolicies.OpenSearchServerlessListLifecyclePolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6866,6 +9595,8 @@ catch (ApiException<ListLifecyclePoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListLifecyclePoliciesError](src/AmazonOpensearch/Errors/ListLifecyclePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLifecyclePoliciesError&gt;&gt; ListLifecyclePoliciesAsResult(ListLifecyclePoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6916,6 +9647,29 @@ catch (ApiException<UpdateLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicy.UpdateLifecyclePolicyAsResult(new UpdateLifecyclePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateLifecyclePolicy.OpenSearchServerlessUpdateLifecyclePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6934,6 +9688,8 @@ catch (ApiException<UpdateLifecyclePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateLifecyclePolicyError](src/AmazonOpensearch/Errors/UpdateLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLifecyclePolicyError&gt;&gt; UpdateLifecyclePolicyAsResult(UpdateLifecyclePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6986,6 +9742,30 @@ catch (ApiException<AddDirectQueryDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.AddDirectQueryDataSourceAsResult(new AddDirectQueryDataSourceRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddDirectQueryDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7004,6 +9784,8 @@ catch (ApiException<AddDirectQueryDataSourceError> ex)
 **OnSuccess**: <code>[AddDirectQueryDataSourceResponse](src/AmazonOpensearch/Models/AddDirectQueryDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AddDirectQueryDataSourceError](src/AmazonOpensearch/Errors/AddDirectQueryDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddDirectQueryDataSourceResponse, AddDirectQueryDataSourceError&gt;&gt; AddDirectQueryDataSourceAsResult(AddDirectQueryDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7052,6 +9834,30 @@ catch (ApiException<CancelServiceSoftwareUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CancelServiceSoftwareUpdateAsResult(new CancelServiceSoftwareUpdateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CancelServiceSoftwareUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7070,6 +9876,8 @@ catch (ApiException<CancelServiceSoftwareUpdateError> ex)
 **OnSuccess**: <code>[CancelServiceSoftwareUpdateResponse](src/AmazonOpensearch/Models/CancelServiceSoftwareUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CancelServiceSoftwareUpdateError](src/AmazonOpensearch/Errors/CancelServiceSoftwareUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CancelServiceSoftwareUpdateResponse, CancelServiceSoftwareUpdateError&gt;&gt; CancelServiceSoftwareUpdateAsResult(CancelServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7118,6 +9926,30 @@ catch (ApiException<CompareDomainConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CompareDomainConfigurationAsResult(new CompareDomainConfigurationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CompareDomainConfigurationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7136,6 +9968,8 @@ catch (ApiException<CompareDomainConfigurationError> ex)
 **OnSuccess**: <code>[CompareDomainConfigurationResponse](src/AmazonOpensearch/Models/CompareDomainConfigurationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CompareDomainConfigurationError](src/AmazonOpensearch/Errors/CompareDomainConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CompareDomainConfigurationResponse, CompareDomainConfigurationError&gt;&gt; CompareDomainConfigurationAsResult(CompareDomainConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7184,6 +10018,30 @@ catch (ApiException<CreateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CreateApplicationAsResult(new CreateApplicationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7202,6 +10060,8 @@ catch (ApiException<CreateApplicationError> ex)
 **OnSuccess**: <code>[CreateApplicationResponse](src/AmazonOpensearch/Models/CreateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateApplicationError](src/AmazonOpensearch/Errors/CreateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateApplicationResponse, CreateApplicationError&gt;&gt; CreateApplicationAsResult(CreateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7250,6 +10110,30 @@ catch (ApiException<CreateDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CreateDomainAsResult(new CreateDomainRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7268,6 +10152,8 @@ catch (ApiException<CreateDomainError> ex)
 **OnSuccess**: <code>[CreateDomainResponse](src/AmazonOpensearch/Models/CreateDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateDomainError](src/AmazonOpensearch/Errors/CreateDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDomainResponse, CreateDomainError&gt;&gt; CreateDomainAsResult(CreateDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7316,6 +10202,30 @@ catch (ApiException<CreateOutboundConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CreateOutboundConnectionAsResult(new CreateOutboundConnectionRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateOutboundConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7334,6 +10244,8 @@ catch (ApiException<CreateOutboundConnectionError> ex)
 **OnSuccess**: <code>[CreateOutboundConnectionResponse](src/AmazonOpensearch/Models/CreateOutboundConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateOutboundConnectionError](src/AmazonOpensearch/Errors/CreateOutboundConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateOutboundConnectionResponse, CreateOutboundConnectionError&gt;&gt; CreateOutboundConnectionAsResult(CreateOutboundConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7382,6 +10294,30 @@ catch (ApiException<CreateVpcEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.CreateVpcEndpoint2AsResult(new CreateVpcEndpoint2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7400,6 +10336,8 @@ catch (ApiException<CreateVpcEndpoint2Error> ex)
 **OnSuccess**: <code>[CreateVpcEndpointResponse](src/AmazonOpensearch/Models/CreateVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateVpcEndpoint2Error](src/AmazonOpensearch/Errors/CreateVpcEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateVpcEndpointResponse, CreateVpcEndpoint2Error&gt;&gt; CreateVpcEndpoint2AsResult(CreateVpcEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7451,6 +10389,33 @@ catch (ApiException<DeleteApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteApplicationAsResult(new DeleteApplicationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7469,6 +10434,8 @@ catch (ApiException<DeleteApplicationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteApplicationError](src/AmazonOpensearch/Errors/DeleteApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteApplicationError&gt;&gt; DeleteApplicationAsResult(DeleteApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7520,6 +10487,33 @@ catch (ApiException<DeleteDirectQueryDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteDirectQueryDataSourceAsResult(new DeleteDirectQueryDataSourceRequest
+{
+    DataSourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7538,6 +10532,8 @@ catch (ApiException<DeleteDirectQueryDataSourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteDirectQueryDataSourceError](src/AmazonOpensearch/Errors/DeleteDirectQueryDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteDirectQueryDataSourceError&gt;&gt; DeleteDirectQueryDataSourceAsResult(DeleteDirectQueryDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7586,6 +10582,33 @@ catch (ApiException<DeleteDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteDomainAsResult(new DeleteDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7604,6 +10627,8 @@ catch (ApiException<DeleteDomainError> ex)
 **OnSuccess**: <code>[DeleteDomainResponse](src/AmazonOpensearch/Models/DeleteDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainError](src/AmazonOpensearch/Errors/DeleteDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDomainResponse, DeleteDomainError&gt;&gt; DeleteDomainAsResult(DeleteDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7655,6 +10680,33 @@ catch (ApiException<DeleteInboundConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteInboundConnectionAsResult(new DeleteInboundConnectionRequest
+{
+    ConnectionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteInboundConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7673,6 +10725,8 @@ catch (ApiException<DeleteInboundConnectionError> ex)
 **OnSuccess**: <code>[DeleteInboundConnectionResponse](src/AmazonOpensearch/Models/DeleteInboundConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteInboundConnectionError](src/AmazonOpensearch/Errors/DeleteInboundConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteInboundConnectionResponse, DeleteInboundConnectionError&gt;&gt; DeleteInboundConnectionAsResult(DeleteInboundConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7724,6 +10778,33 @@ catch (ApiException<DeleteOutboundConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteOutboundConnectionAsResult(new DeleteOutboundConnectionRequest
+{
+    ConnectionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteOutboundConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7742,6 +10823,8 @@ catch (ApiException<DeleteOutboundConnectionError> ex)
 **OnSuccess**: <code>[DeleteOutboundConnectionResponse](src/AmazonOpensearch/Models/DeleteOutboundConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteOutboundConnectionError](src/AmazonOpensearch/Errors/DeleteOutboundConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteOutboundConnectionResponse, DeleteOutboundConnectionError&gt;&gt; DeleteOutboundConnectionAsResult(DeleteOutboundConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7793,6 +10876,33 @@ catch (ApiException<DeleteVpcEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DeleteVpcEndpoint2AsResult(new DeleteVpcEndpoint2Request
+{
+    VpcEndpointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7811,6 +10921,8 @@ catch (ApiException<DeleteVpcEndpoint2Error> ex)
 **OnSuccess**: <code>[DeleteVpcEndpointResponse](src/AmazonOpensearch/Models/DeleteVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteVpcEndpoint2Error](src/AmazonOpensearch/Errors/DeleteVpcEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteVpcEndpointResponse, DeleteVpcEndpoint2Error&gt;&gt; DeleteVpcEndpoint2AsResult(DeleteVpcEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7862,6 +10974,33 @@ catch (ApiException<DescribeDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeDomainAsResult(new DescribeDomainRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7880,6 +11019,8 @@ catch (ApiException<DescribeDomainError> ex)
 **OnSuccess**: <code>[DescribeDomainResponse](src/AmazonOpensearch/Models/DescribeDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainError](src/AmazonOpensearch/Errors/DescribeDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainResponse, DescribeDomainError&gt;&gt; DescribeDomainAsResult(DescribeDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7928,6 +11069,30 @@ catch (ApiException<DescribeDomainsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeDomainsAsResult(new DescribeDomainsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7946,6 +11111,8 @@ catch (ApiException<DescribeDomainsError> ex)
 **OnSuccess**: <code>[DescribeDomainsResponse](src/AmazonOpensearch/Models/DescribeDomainsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainsError](src/AmazonOpensearch/Errors/DescribeDomainsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainsResponse, DescribeDomainsError&gt;&gt; DescribeDomainsAsResult(DescribeDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7994,6 +11161,30 @@ catch (ApiException<DescribeInboundConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeInboundConnectionsAsResult(new DescribeInboundConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInboundConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8012,6 +11203,8 @@ catch (ApiException<DescribeInboundConnectionsError> ex)
 **OnSuccess**: <code>[DescribeInboundConnectionsResponse](src/AmazonOpensearch/Models/DescribeInboundConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeInboundConnectionsError](src/AmazonOpensearch/Errors/DescribeInboundConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInboundConnectionsResponse, DescribeInboundConnectionsError&gt;&gt; DescribeInboundConnectionsAsResult(DescribeInboundConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8060,6 +11253,30 @@ catch (ApiException<DescribeInsightDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeInsightDetailsAsResult(new DescribeInsightDetailsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInsightDetailsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8078,6 +11295,8 @@ catch (ApiException<DescribeInsightDetailsError> ex)
 **OnSuccess**: <code>[DescribeInsightDetailsResponse](src/AmazonOpensearch/Models/DescribeInsightDetailsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeInsightDetailsError](src/AmazonOpensearch/Errors/DescribeInsightDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInsightDetailsResponse, DescribeInsightDetailsError&gt;&gt; DescribeInsightDetailsAsResult(DescribeInsightDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8130,6 +11349,34 @@ catch (ApiException<DescribeInstanceTypeLimitsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeInstanceTypeLimitsAsResult(new DescribeInstanceTypeLimitsRequest
+{
+    InstanceType = InstanceTypeDescribeInstanceTypeLimits.M3MediumSearch,
+    EngineVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeInstanceTypeLimitsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8148,6 +11395,8 @@ catch (ApiException<DescribeInstanceTypeLimitsError> ex)
 **OnSuccess**: <code>[DescribeInstanceTypeLimitsResponse](src/AmazonOpensearch/Models/DescribeInstanceTypeLimitsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceTypeLimitsError](src/AmazonOpensearch/Errors/DescribeInstanceTypeLimitsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeInstanceTypeLimitsResponse, DescribeInstanceTypeLimitsError&gt;&gt; DescribeInstanceTypeLimitsAsResult(DescribeInstanceTypeLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8196,6 +11445,30 @@ catch (ApiException<DescribeOutboundConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeOutboundConnectionsAsResult(new DescribeOutboundConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOutboundConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8214,6 +11487,8 @@ catch (ApiException<DescribeOutboundConnectionsError> ex)
 **OnSuccess**: <code>[DescribeOutboundConnectionsResponse](src/AmazonOpensearch/Models/DescribeOutboundConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeOutboundConnectionsError](src/AmazonOpensearch/Errors/DescribeOutboundConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOutboundConnectionsResponse, DescribeOutboundConnectionsError&gt;&gt; DescribeOutboundConnectionsAsResult(DescribeOutboundConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8263,6 +11538,31 @@ catch (ApiException<DescribeReservedInstanceOfferingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeReservedInstanceOfferingsAsResult(
+    new DescribeReservedInstanceOfferingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReservedInstanceOfferingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8281,6 +11581,8 @@ catch (ApiException<DescribeReservedInstanceOfferingsError> ex)
 **OnSuccess**: <code>[DescribeReservedInstanceOfferingsResponse](src/AmazonOpensearch/Models/DescribeReservedInstanceOfferingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedInstanceOfferingsError](src/AmazonOpensearch/Errors/DescribeReservedInstanceOfferingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReservedInstanceOfferingsResponse, DescribeReservedInstanceOfferingsError&gt;&gt; DescribeReservedInstanceOfferingsAsResult(DescribeReservedInstanceOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8329,6 +11631,30 @@ catch (ApiException<DescribeReservedInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeReservedInstancesAsResult(new DescribeReservedInstancesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReservedInstancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8347,6 +11673,8 @@ catch (ApiException<DescribeReservedInstancesError> ex)
 **OnSuccess**: <code>[DescribeReservedInstancesResponse](src/AmazonOpensearch/Models/DescribeReservedInstancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeReservedInstancesError](src/AmazonOpensearch/Errors/DescribeReservedInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReservedInstancesResponse, DescribeReservedInstancesError&gt;&gt; DescribeReservedInstancesAsResult(DescribeReservedInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8395,6 +11723,30 @@ catch (ApiException<DescribeVpcEndpoints2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.DescribeVpcEndpoints2AsResult(new DescribeVpcEndpoints2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeVpcEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8413,6 +11765,8 @@ catch (ApiException<DescribeVpcEndpoints2Error> ex)
 **OnSuccess**: <code>[DescribeVpcEndpointsResponse](src/AmazonOpensearch/Models/DescribeVpcEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeVpcEndpoints2Error](src/AmazonOpensearch/Errors/DescribeVpcEndpoints2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeVpcEndpointsResponse, DescribeVpcEndpoints2Error&gt;&gt; DescribeVpcEndpoints2AsResult(DescribeVpcEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8461,6 +11815,30 @@ catch (ApiException<GetApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.GetApplicationAsResult(new GetApplicationRequest { Id = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8479,6 +11857,8 @@ catch (ApiException<GetApplicationError> ex)
 **OnSuccess**: <code>[GetApplicationResponse](src/AmazonOpensearch/Models/GetApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetApplicationError](src/AmazonOpensearch/Errors/GetApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetApplicationResponse, GetApplicationError&gt;&gt; GetApplicationAsResult(GetApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8527,6 +11907,30 @@ catch (ApiException<GetCompatibleVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.GetCompatibleVersionsAsResult(new GetCompatibleVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetCompatibleVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8545,6 +11949,8 @@ catch (ApiException<GetCompatibleVersionsError> ex)
 **OnSuccess**: <code>[GetCompatibleVersionsResponse](src/AmazonOpensearch/Models/GetCompatibleVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetCompatibleVersionsError](src/AmazonOpensearch/Errors/GetCompatibleVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetCompatibleVersionsResponse, GetCompatibleVersionsError&gt;&gt; GetCompatibleVersionsAsResult(GetCompatibleVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8593,6 +11999,30 @@ catch (ApiException<GetDefaultApplicationSettingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.GetDefaultApplicationSettingAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDefaultApplicationSettingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -8601,6 +12031,8 @@ catch (ApiException<GetDefaultApplicationSettingError> ex)
 **OnSuccess**: <code>[GetDefaultApplicationSettingResponse](src/AmazonOpensearch/Models/GetDefaultApplicationSettingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetDefaultApplicationSettingError](src/AmazonOpensearch/Errors/GetDefaultApplicationSettingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDefaultApplicationSettingResponse, GetDefaultApplicationSettingError&gt;&gt; GetDefaultApplicationSettingAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8652,6 +12084,33 @@ catch (ApiException<GetDirectQueryDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.GetDirectQueryDataSourceAsResult(new GetDirectQueryDataSourceRequest
+{
+    DataSourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDirectQueryDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8670,6 +12129,8 @@ catch (ApiException<GetDirectQueryDataSourceError> ex)
 **OnSuccess**: <code>[GetDirectQueryDataSourceResponse](src/AmazonOpensearch/Models/GetDirectQueryDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetDirectQueryDataSourceError](src/AmazonOpensearch/Errors/GetDirectQueryDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDirectQueryDataSourceResponse, GetDirectQueryDataSourceError&gt;&gt; GetDirectQueryDataSourceAsResult(GetDirectQueryDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8721,6 +12182,33 @@ catch (ApiException<GetMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.GetMigrationAsResult(new GetMigrationRequest
+{
+    MigrationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMigrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8739,6 +12227,8 @@ catch (ApiException<GetMigrationError> ex)
 **OnSuccess**: <code>[GetMigrationResponse](src/AmazonOpensearch/Models/GetMigrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetMigrationError](src/AmazonOpensearch/Errors/GetMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMigrationResponse, GetMigrationError&gt;&gt; GetMigrationAsResult(GetMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8787,6 +12277,30 @@ catch (ApiException<InsightFeedbackError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.InsightFeedbackAsResult(new InsightFeedbackRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InsightFeedbackResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8805,6 +12319,8 @@ catch (ApiException<InsightFeedbackError> ex)
 **OnSuccess**: <code>[InsightFeedbackResponse](src/AmazonOpensearch/Models/InsightFeedbackResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[InsightFeedbackError](src/AmazonOpensearch/Errors/InsightFeedbackError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InsightFeedbackResponse, InsightFeedbackError&gt;&gt; InsightFeedbackAsResult(InsightFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8853,6 +12369,30 @@ catch (ApiException<ListApplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListApplicationsAsResult(new ListApplicationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListApplicationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8871,6 +12411,8 @@ catch (ApiException<ListApplicationsError> ex)
 **OnSuccess**: <code>[ListApplicationsResponse](src/AmazonOpensearch/Models/ListApplicationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListApplicationsError](src/AmazonOpensearch/Errors/ListApplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListApplicationsResponse, ListApplicationsError&gt;&gt; ListApplicationsAsResult(ListApplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8919,6 +12461,30 @@ catch (ApiException<ListDirectQueryDataSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListDirectQueryDataSourcesAsResult(new ListDirectQueryDataSourcesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDirectQueryDataSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8937,6 +12503,8 @@ catch (ApiException<ListDirectQueryDataSourcesError> ex)
 **OnSuccess**: <code>[ListDirectQueryDataSourcesResponse](src/AmazonOpensearch/Models/ListDirectQueryDataSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDirectQueryDataSourcesError](src/AmazonOpensearch/Errors/ListDirectQueryDataSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDirectQueryDataSourcesResponse, ListDirectQueryDataSourcesError&gt;&gt; ListDirectQueryDataSourcesAsResult(ListDirectQueryDataSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8985,6 +12553,30 @@ catch (ApiException<ListInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListInsightsAsResult(new ListInsightsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInsightsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9003,6 +12595,8 @@ catch (ApiException<ListInsightsError> ex)
 **OnSuccess**: <code>[ListInsightsResponse](src/AmazonOpensearch/Models/ListInsightsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListInsightsError](src/AmazonOpensearch/Errors/ListInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInsightsResponse, ListInsightsError&gt;&gt; ListInsightsAsResult(ListInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9054,6 +12648,33 @@ catch (ApiException<ListInstanceTypeDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListInstanceTypeDetailsAsResult(new ListInstanceTypeDetailsRequest
+{
+    EngineVersion = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListInstanceTypeDetailsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9072,6 +12693,8 @@ catch (ApiException<ListInstanceTypeDetailsError> ex)
 **OnSuccess**: <code>[ListInstanceTypeDetailsResponse](src/AmazonOpensearch/Models/ListInstanceTypeDetailsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListInstanceTypeDetailsError](src/AmazonOpensearch/Errors/ListInstanceTypeDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListInstanceTypeDetailsResponse, ListInstanceTypeDetailsError&gt;&gt; ListInstanceTypeDetailsAsResult(ListInstanceTypeDetailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9123,6 +12746,33 @@ catch (ApiException<ListMigrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListMigrationsAsResult(new ListMigrationsRequest
+{
+    ApplicationId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMigrationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9141,6 +12791,8 @@ catch (ApiException<ListMigrationsError> ex)
 **OnSuccess**: <code>[ListMigrationsResponse](src/AmazonOpensearch/Models/ListMigrationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListMigrationsError](src/AmazonOpensearch/Errors/ListMigrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMigrationsResponse, ListMigrationsError&gt;&gt; ListMigrationsAsResult(ListMigrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9189,6 +12841,30 @@ catch (ApiException<ListVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListVersionsAsResult(new ListVersionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9207,6 +12883,8 @@ catch (ApiException<ListVersionsError> ex)
 **OnSuccess**: <code>[ListVersionsResponse](src/AmazonOpensearch/Models/ListVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVersionsError](src/AmazonOpensearch/Errors/ListVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVersionsResponse, ListVersionsError&gt;&gt; ListVersionsAsResult(ListVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9255,6 +12933,30 @@ catch (ApiException<ListVpcEndpoints2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.ListVpcEndpoints2AsResult(new ListVpcEndpoints2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListVpcEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9273,6 +12975,8 @@ catch (ApiException<ListVpcEndpoints2Error> ex)
 **OnSuccess**: <code>[ListVpcEndpointsResponse](src/AmazonOpensearch/Models/ListVpcEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListVpcEndpoints2Error](src/AmazonOpensearch/Errors/ListVpcEndpoints2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListVpcEndpointsResponse, ListVpcEndpoints2Error&gt;&gt; ListVpcEndpoints2AsResult(ListVpcEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9322,6 +13026,31 @@ catch (ApiException<PurchaseReservedInstanceOfferingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.PurchaseReservedInstanceOfferingAsResult(
+    new PurchaseReservedInstanceOfferingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PurchaseReservedInstanceOfferingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9340,6 +13069,8 @@ catch (ApiException<PurchaseReservedInstanceOfferingError> ex)
 **OnSuccess**: <code>[PurchaseReservedInstanceOfferingResponse](src/AmazonOpensearch/Models/PurchaseReservedInstanceOfferingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[PurchaseReservedInstanceOfferingError](src/AmazonOpensearch/Errors/PurchaseReservedInstanceOfferingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PurchaseReservedInstanceOfferingResponse, PurchaseReservedInstanceOfferingError&gt;&gt; PurchaseReservedInstanceOfferingAsResult(PurchaseReservedInstanceOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9388,6 +13119,30 @@ catch (ApiException<PutDefaultApplicationSettingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.PutDefaultApplicationSettingAsResult(new PutDefaultApplicationSettingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutDefaultApplicationSettingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9406,6 +13161,8 @@ catch (ApiException<PutDefaultApplicationSettingError> ex)
 **OnSuccess**: <code>[PutDefaultApplicationSettingResponse](src/AmazonOpensearch/Models/PutDefaultApplicationSettingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[PutDefaultApplicationSettingError](src/AmazonOpensearch/Errors/PutDefaultApplicationSettingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutDefaultApplicationSettingResponse, PutDefaultApplicationSettingError&gt;&gt; PutDefaultApplicationSettingAsResult(PutDefaultApplicationSettingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9454,6 +13211,30 @@ catch (ApiException<RollbackServiceSoftwareUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.RollbackServiceSoftwareUpdateAsResult(new RollbackServiceSoftwareUpdateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RollbackServiceSoftwareUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9472,6 +13253,8 @@ catch (ApiException<RollbackServiceSoftwareUpdateError> ex)
 **OnSuccess**: <code>[RollbackServiceSoftwareUpdateResponse](src/AmazonOpensearch/Models/RollbackServiceSoftwareUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RollbackServiceSoftwareUpdateError](src/AmazonOpensearch/Errors/RollbackServiceSoftwareUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RollbackServiceSoftwareUpdateResponse, RollbackServiceSoftwareUpdateError&gt;&gt; RollbackServiceSoftwareUpdateAsResult(RollbackServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9520,6 +13303,30 @@ catch (ApiException<StartMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.StartMigrationAsResult(new StartMigrationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMigrationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9538,6 +13345,8 @@ catch (ApiException<StartMigrationError> ex)
 **OnSuccess**: <code>[StartMigrationResponse](src/AmazonOpensearch/Models/StartMigrationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StartMigrationError](src/AmazonOpensearch/Errors/StartMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMigrationResponse, StartMigrationError&gt;&gt; StartMigrationAsResult(StartMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9586,6 +13395,30 @@ catch (ApiException<StartServiceSoftwareUpdateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.StartServiceSoftwareUpdateAsResult(new StartServiceSoftwareUpdateRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartServiceSoftwareUpdateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9604,6 +13437,8 @@ catch (ApiException<StartServiceSoftwareUpdateError> ex)
 **OnSuccess**: <code>[StartServiceSoftwareUpdateResponse](src/AmazonOpensearch/Models/StartServiceSoftwareUpdateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StartServiceSoftwareUpdateError](src/AmazonOpensearch/Errors/StartServiceSoftwareUpdateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartServiceSoftwareUpdateResponse, StartServiceSoftwareUpdateError&gt;&gt; StartServiceSoftwareUpdateAsResult(StartServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9655,6 +13490,33 @@ catch (ApiException<UpdateApplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.UpdateApplicationAsResult(new UpdateApplicationRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateApplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9673,6 +13535,8 @@ catch (ApiException<UpdateApplicationError> ex)
 **OnSuccess**: <code>[UpdateApplicationResponse](src/AmazonOpensearch/Models/UpdateApplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateApplicationError](src/AmazonOpensearch/Errors/UpdateApplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateApplicationResponse, UpdateApplicationError&gt;&gt; UpdateApplicationAsResult(UpdateApplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9724,6 +13588,33 @@ catch (ApiException<UpdateDirectQueryDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.UpdateDirectQueryDataSourceAsResult(new UpdateDirectQueryDataSourceRequest
+{
+    DataSourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDirectQueryDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9742,6 +13633,8 @@ catch (ApiException<UpdateDirectQueryDataSourceError> ex)
 **OnSuccess**: <code>[UpdateDirectQueryDataSourceResponse](src/AmazonOpensearch/Models/UpdateDirectQueryDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateDirectQueryDataSourceError](src/AmazonOpensearch/Errors/UpdateDirectQueryDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDirectQueryDataSourceResponse, UpdateDirectQueryDataSourceError&gt;&gt; UpdateDirectQueryDataSourceAsResult(UpdateDirectQueryDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9790,6 +13683,30 @@ catch (ApiException<UpdateVpcEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.UpdateVpcEndpoint2AsResult(new UpdateVpcEndpoint2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateVpcEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9808,6 +13725,8 @@ catch (ApiException<UpdateVpcEndpoint2Error> ex)
 **OnSuccess**: <code>[UpdateVpcEndpointResponse](src/AmazonOpensearch/Models/UpdateVpcEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateVpcEndpoint2Error](src/AmazonOpensearch/Errors/UpdateVpcEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateVpcEndpointResponse, UpdateVpcEndpoint2Error&gt;&gt; UpdateVpcEndpoint2AsResult(UpdateVpcEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9856,6 +13775,30 @@ catch (ApiException<UpgradeDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.OpenSearch.UpgradeDomainAsResult(new UpgradeDomainRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpgradeDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9874,6 +13817,8 @@ catch (ApiException<UpgradeDomainError> ex)
 **OnSuccess**: <code>[UpgradeDomainResponse](src/AmazonOpensearch/Models/UpgradeDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpgradeDomainError](src/AmazonOpensearch/Errors/UpgradeDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpgradeDomainResponse, UpgradeDomainError&gt;&gt; UpgradeDomainAsResult(UpgradeDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9929,6 +13874,33 @@ catch (ApiException<AcceptInboundConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AcceptInboundConnectionAsResult(new AcceptInboundConnectionRequest
+{
+    ConnectionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AcceptInboundConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9947,6 +13919,8 @@ catch (ApiException<AcceptInboundConnectionError> ex)
 **OnSuccess**: <code>[AcceptInboundConnectionResponse](src/AmazonOpensearch/Models/AcceptInboundConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AcceptInboundConnectionError](src/AmazonOpensearch/Errors/AcceptInboundConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AcceptInboundConnectionResponse, AcceptInboundConnectionError&gt;&gt; AcceptInboundConnectionAsResult(AcceptInboundConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9999,6 +13973,31 @@ catch (ApiException<AcceptInboundCrossClusterSearchConnection2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AcceptInboundCrossClusterSearchConnection2AsResult(
+    new AcceptInboundCrossClusterSearchConnection2Request { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AcceptInboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10017,6 +14016,8 @@ catch (ApiException<AcceptInboundCrossClusterSearchConnection2Error> ex)
 **OnSuccess**: <code>[AcceptInboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/AcceptInboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AcceptInboundCrossClusterSearchConnection2Error](src/AmazonOpensearch/Errors/AcceptInboundCrossClusterSearchConnection2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AcceptInboundCrossClusterSearchConnectionResponse, AcceptInboundCrossClusterSearchConnection2Error&gt;&gt; AcceptInboundCrossClusterSearchConnection2AsResult(AcceptInboundCrossClusterSearchConnection2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10065,6 +14066,33 @@ catch (ApiException<AttachDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AttachDataSourceAsResult(new AttachDataSourceRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AttachDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10083,6 +14111,8 @@ catch (ApiException<AttachDataSourceError> ex)
 **OnSuccess**: <code>[AttachDataSourceResponse](src/AmazonOpensearch/Models/AttachDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AttachDataSourceError](src/AmazonOpensearch/Errors/AttachDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AttachDataSourceResponse, AttachDataSourceError&gt;&gt; AttachDataSourceAsResult(AttachDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10133,6 +14163,30 @@ catch (ApiException<BatchGetEffectiveLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetEffectiveLifecyclePolicyAsResult(
+    new BatchGetEffectiveLifecyclePolicyOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonOpenSearchServiceOperationsApi.OpenSearchServerlessBatchGetEffectiveLifecyclePolicy,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10151,6 +14205,8 @@ catch (ApiException<BatchGetEffectiveLifecyclePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[BatchGetEffectiveLifecyclePolicyError](src/AmazonOpensearch/Errors/BatchGetEffectiveLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetEffectiveLifecyclePolicyError&gt;&gt; BatchGetEffectiveLifecyclePolicyAsResult(BatchGetEffectiveLifecyclePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10201,6 +14257,29 @@ catch (ApiException<BatchGetVpcEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetVpcEndpointAsResult(new BatchGetVpcEndpointOperationRequest
+{
+    XAmzTarget = XAmzTargetBatchGetVpcEndpoint.OpenSearchServerlessBatchGetVpcEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10219,6 +14298,8 @@ catch (ApiException<BatchGetVpcEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[BatchGetVpcEndpointError](src/AmazonOpensearch/Errors/BatchGetVpcEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetVpcEndpointError&gt;&gt; BatchGetVpcEndpointAsResult(BatchGetVpcEndpointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10270,6 +14351,33 @@ catch (ApiException<DescribeDataSourceAttachmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDataSourceAttachmentAsResult(new DescribeDataSourceAttachmentRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDataSourceAttachmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10288,6 +14396,8 @@ catch (ApiException<DescribeDataSourceAttachmentError> ex)
 **OnSuccess**: <code>[DescribeDataSourceAttachmentResponse](src/AmazonOpensearch/Models/DescribeDataSourceAttachmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDataSourceAttachmentError](src/AmazonOpensearch/Errors/DescribeDataSourceAttachmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDataSourceAttachmentResponse, DescribeDataSourceAttachmentError&gt;&gt; DescribeDataSourceAttachmentAsResult(DescribeDataSourceAttachmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10339,6 +14449,33 @@ catch (ApiException<DescribeDomainHealthError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDomainHealthAsResult(new DescribeDomainHealthRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainHealthResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10357,6 +14494,8 @@ catch (ApiException<DescribeDomainHealthError> ex)
 **OnSuccess**: <code>[DescribeDomainHealthResponse](src/AmazonOpensearch/Models/DescribeDomainHealthResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainHealthError](src/AmazonOpensearch/Errors/DescribeDomainHealthError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainHealthResponse, DescribeDomainHealthError&gt;&gt; DescribeDomainHealthAsResult(DescribeDomainHealthRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10408,6 +14547,33 @@ catch (ApiException<DescribeDomainNodesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDomainNodesAsResult(new DescribeDomainNodesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainNodesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10426,6 +14592,8 @@ catch (ApiException<DescribeDomainNodesError> ex)
 **OnSuccess**: <code>[DescribeDomainNodesResponse](src/AmazonOpensearch/Models/DescribeDomainNodesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainNodesError](src/AmazonOpensearch/Errors/DescribeDomainNodesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainNodesResponse, DescribeDomainNodesError&gt;&gt; DescribeDomainNodesAsResult(DescribeDomainNodesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10477,6 +14645,33 @@ catch (ApiException<DescribeDryRunProgressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDryRunProgressAsResult(new DescribeDryRunProgressRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDryRunProgressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10495,6 +14690,8 @@ catch (ApiException<DescribeDryRunProgressError> ex)
 **OnSuccess**: <code>[DescribeDryRunProgressResponse](src/AmazonOpensearch/Models/DescribeDryRunProgressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDryRunProgressError](src/AmazonOpensearch/Errors/DescribeDryRunProgressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDryRunProgressResponse, DescribeDryRunProgressError&gt;&gt; DescribeDryRunProgressAsResult(DescribeDryRunProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10543,6 +14740,33 @@ catch (ApiException<DetachDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DetachDataSourceAsResult(new DetachDataSourceRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DetachDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10561,6 +14785,8 @@ catch (ApiException<DetachDataSourceError> ex)
 **OnSuccess**: <code>[DetachDataSourceResponse](src/AmazonOpensearch/Models/DetachDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DetachDataSourceError](src/AmazonOpensearch/Errors/DetachDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DetachDataSourceResponse, DetachDataSourceError&gt;&gt; DetachDataSourceAsResult(DetachDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10611,6 +14837,29 @@ catch (ApiException<GetAccountSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAccountSettingsAsResult(new GetAccountSettingsRequest
+{
+    XAmzTarget = XAmzTargetGetAccountSettings.OpenSearchServerlessGetAccountSettings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10629,6 +14878,8 @@ catch (ApiException<GetAccountSettingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetAccountSettingsError](src/AmazonOpensearch/Errors/GetAccountSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAccountSettingsError&gt;&gt; GetAccountSettingsAsResult(GetAccountSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10681,6 +14932,34 @@ catch (ApiException<GetDomainMaintenanceStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDomainMaintenanceStatusAsResult(new GetDomainMaintenanceStatusRequest
+{
+    DomainName = "some example string",
+    MaintenanceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDomainMaintenanceStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10699,6 +14978,8 @@ catch (ApiException<GetDomainMaintenanceStatusError> ex)
 **OnSuccess**: <code>[GetDomainMaintenanceStatusResponse](src/AmazonOpensearch/Models/GetDomainMaintenanceStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetDomainMaintenanceStatusError](src/AmazonOpensearch/Errors/GetDomainMaintenanceStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDomainMaintenanceStatusResponse, GetDomainMaintenanceStatusError&gt;&gt; GetDomainMaintenanceStatusAsResult(GetDomainMaintenanceStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10750,6 +15031,33 @@ catch (ApiException<GetPackageVersionHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPackageVersionHistoryAsResult(new GetPackageVersionHistoryRequest
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPackageVersionHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10768,6 +15076,8 @@ catch (ApiException<GetPackageVersionHistoryError> ex)
 **OnSuccess**: <code>[GetPackageVersionHistoryResponse](src/AmazonOpensearch/Models/GetPackageVersionHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPackageVersionHistoryError](src/AmazonOpensearch/Errors/GetPackageVersionHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPackageVersionHistoryResponse, GetPackageVersionHistoryError&gt;&gt; GetPackageVersionHistoryAsResult(GetPackageVersionHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10819,6 +15129,33 @@ catch (ApiException<GetPackageVersionHistory1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPackageVersionHistory1AsResult(new GetPackageVersionHistory1Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsGetPackageVersionHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10837,6 +15174,8 @@ catch (ApiException<GetPackageVersionHistory1Error> ex)
 **OnSuccess**: <code>[EsGetPackageVersionHistoryResponse](src/AmazonOpensearch/Models/EsGetPackageVersionHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPackageVersionHistory1Error](src/AmazonOpensearch/Errors/GetPackageVersionHistory1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsGetPackageVersionHistoryResponse, GetPackageVersionHistory1Error&gt;&gt; GetPackageVersionHistory1AsResult(GetPackageVersionHistory1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10887,6 +15226,29 @@ catch (ApiException<GetPoliciesStatsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPoliciesStatsAsResult(new GetPoliciesStatsRequest
+{
+    XAmzTarget = XAmzTargetGetPoliciesStats.OpenSearchServerlessGetPoliciesStats,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10905,6 +15267,8 @@ catch (ApiException<GetPoliciesStatsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPoliciesStatsError](src/AmazonOpensearch/Errors/GetPoliciesStatsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPoliciesStatsError&gt;&gt; GetPoliciesStatsAsResult(GetPoliciesStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -10956,6 +15320,33 @@ catch (ApiException<ListDataSourceAttachmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDataSourceAttachmentsAsResult(new ListDataSourceAttachmentsRequest
+{
+    Id = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDataSourceAttachmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -10974,6 +15365,8 @@ catch (ApiException<ListDataSourceAttachmentsError> ex)
 **OnSuccess**: <code>[ListDataSourceAttachmentsResponse](src/AmazonOpensearch/Models/ListDataSourceAttachmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDataSourceAttachmentsError](src/AmazonOpensearch/Errors/ListDataSourceAttachmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDataSourceAttachmentsResponse, ListDataSourceAttachmentsError&gt;&gt; ListDataSourceAttachmentsAsResult(ListDataSourceAttachmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11025,6 +15418,33 @@ catch (ApiException<ListDomainMaintenancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDomainMaintenancesAsResult(new ListDomainMaintenancesRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainMaintenancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11043,6 +15463,8 @@ catch (ApiException<ListDomainMaintenancesError> ex)
 **OnSuccess**: <code>[ListDomainMaintenancesResponse](src/AmazonOpensearch/Models/ListDomainMaintenancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainMaintenancesError](src/AmazonOpensearch/Errors/ListDomainMaintenancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainMaintenancesResponse, ListDomainMaintenancesError&gt;&gt; ListDomainMaintenancesAsResult(ListDomainMaintenancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11094,6 +15516,33 @@ catch (ApiException<ListScheduledActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListScheduledActionsAsResult(new ListScheduledActionsRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListScheduledActionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11112,6 +15561,8 @@ catch (ApiException<ListScheduledActionsError> ex)
 **OnSuccess**: <code>[ListScheduledActionsResponse](src/AmazonOpensearch/Models/ListScheduledActionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListScheduledActionsError](src/AmazonOpensearch/Errors/ListScheduledActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListScheduledActionsResponse, ListScheduledActionsError&gt;&gt; ListScheduledActionsAsResult(ListScheduledActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11163,6 +15614,33 @@ catch (ApiException<RejectInboundConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RejectInboundConnectionAsResult(new RejectInboundConnectionRequest
+{
+    ConnectionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RejectInboundConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11181,6 +15659,8 @@ catch (ApiException<RejectInboundConnectionError> ex)
 **OnSuccess**: <code>[RejectInboundConnectionResponse](src/AmazonOpensearch/Models/RejectInboundConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RejectInboundConnectionError](src/AmazonOpensearch/Errors/RejectInboundConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RejectInboundConnectionResponse, RejectInboundConnectionError&gt;&gt; RejectInboundConnectionAsResult(RejectInboundConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11233,6 +15713,31 @@ catch (ApiException<RejectInboundCrossClusterSearchConnection2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RejectInboundCrossClusterSearchConnection2AsResult(
+    new RejectInboundCrossClusterSearchConnection2Request { CrossClusterSearchConnectionId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RejectInboundCrossClusterSearchConnectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetDisabledOperationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type DisabledOperationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11251,6 +15756,8 @@ catch (ApiException<RejectInboundCrossClusterSearchConnection2Error> ex)
 **OnSuccess**: <code>[RejectInboundCrossClusterSearchConnectionResponse](src/AmazonOpensearch/Models/RejectInboundCrossClusterSearchConnectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RejectInboundCrossClusterSearchConnection2Error](src/AmazonOpensearch/Errors/RejectInboundCrossClusterSearchConnection2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RejectInboundCrossClusterSearchConnectionResponse, RejectInboundCrossClusterSearchConnection2Error&gt;&gt; RejectInboundCrossClusterSearchConnection2AsResult(RejectInboundCrossClusterSearchConnection2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11302,6 +15809,33 @@ catch (ApiException<StartDomainMaintenanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartDomainMaintenanceAsResult(new StartDomainMaintenanceRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartDomainMaintenanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11320,6 +15854,8 @@ catch (ApiException<StartDomainMaintenanceError> ex)
 **OnSuccess**: <code>[StartDomainMaintenanceResponse](src/AmazonOpensearch/Models/StartDomainMaintenanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StartDomainMaintenanceError](src/AmazonOpensearch/Errors/StartDomainMaintenanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartDomainMaintenanceResponse, StartDomainMaintenanceError&gt;&gt; StartDomainMaintenanceAsResult(StartDomainMaintenanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11370,6 +15906,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.OpenSearchServerlessTagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11388,6 +15947,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonOpensearch/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11437,6 +15998,31 @@ catch (ApiException<TagResourceAmazonOpenSearchServiceOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAmazonOpenSearchServiceOperationsApiAsResult(
+    new TagResourceAmazonOpenSearchServiceOperationsApiRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11455,6 +16041,8 @@ catch (ApiException<TagResourceAmazonOpenSearchServiceOperationsApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[TagResourceAmazonOpenSearchServiceOperationsApiError](src/AmazonOpensearch/Errors/TagResourceAmazonOpenSearchServiceOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceAmazonOpenSearchServiceOperationsApiError&gt;&gt; TagResourceAmazonOpenSearchServiceOperationsApiAsResult(TagResourceAmazonOpenSearchServiceOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11505,6 +16093,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.OpenSearchServerlessUntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11523,6 +16134,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonOpensearch/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11572,6 +16185,31 @@ catch (ApiException<UntagResourceAmazonOpenSearchServiceOperationsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAmazonOpenSearchServiceOperationsApiAsResult(
+    new UntagResourceAmazonOpenSearchServiceOperationsApiRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11590,6 +16228,8 @@ catch (ApiException<UntagResourceAmazonOpenSearchServiceOperationsApiError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UntagResourceAmazonOpenSearchServiceOperationsApiError](src/AmazonOpensearch/Errors/UntagResourceAmazonOpenSearchServiceOperationsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceAmazonOpenSearchServiceOperationsApiError&gt;&gt; UntagResourceAmazonOpenSearchServiceOperationsApiAsResult(UntagResourceAmazonOpenSearchServiceOperationsApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11640,6 +16280,29 @@ catch (ApiException<UpdateAccountSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAccountSettingsAsResult(new UpdateAccountSettingsOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateAccountSettings.OpenSearchServerlessUpdateAccountSettings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11658,6 +16321,8 @@ catch (ApiException<UpdateAccountSettingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateAccountSettingsError](src/AmazonOpensearch/Errors/UpdateAccountSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateAccountSettingsError&gt;&gt; UpdateAccountSettingsAsResult(UpdateAccountSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11706,6 +16371,30 @@ catch (ApiException<UpdateCloneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateCloneAsResult(new UpdateCloneRequest { DomainName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCloneResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11724,6 +16413,8 @@ catch (ApiException<UpdateCloneError> ex)
 **OnSuccess**: <code>[UpdateCloneResponse](src/AmazonOpensearch/Models/UpdateCloneResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateCloneError](src/AmazonOpensearch/Errors/UpdateCloneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCloneResponse, UpdateCloneError&gt;&gt; UpdateCloneAsResult(UpdateCloneRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11772,6 +16463,33 @@ catch (ApiException<UpdateClone1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateClone1AsResult(new UpdateClone1Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateCloneResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11790,6 +16508,8 @@ catch (ApiException<UpdateClone1Error> ex)
 **OnSuccess**: <code>[UpdateCloneResponse](src/AmazonOpensearch/Models/UpdateCloneResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateClone1Error](src/AmazonOpensearch/Errors/UpdateClone1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateCloneResponse, UpdateClone1Error&gt;&gt; UpdateClone1AsResult(UpdateClone1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11841,6 +16561,33 @@ catch (ApiException<UpdateScheduledActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateScheduledActionAsResult(new UpdateScheduledActionRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateScheduledActionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11859,6 +16606,8 @@ catch (ApiException<UpdateScheduledActionError> ex)
 **OnSuccess**: <code>[UpdateScheduledActionResponse](src/AmazonOpensearch/Models/UpdateScheduledActionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateScheduledActionError](src/AmazonOpensearch/Errors/UpdateScheduledActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateScheduledActionResponse, UpdateScheduledActionError&gt;&gt; UpdateScheduledActionAsResult(UpdateScheduledActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11911,6 +16660,30 @@ catch (ApiException<CreatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.CreatePipelineAsResult(new CreatePipelineRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11929,6 +16702,8 @@ catch (ApiException<CreatePipelineError> ex)
 **OnSuccess**: <code>[CreatePipelineResponse](src/AmazonOpensearch/Models/CreatePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreatePipelineError](src/AmazonOpensearch/Errors/CreatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePipelineResponse, CreatePipelineError&gt;&gt; CreatePipelineAsResult(CreatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -11977,6 +16752,30 @@ catch (ApiException<CreatePipelineEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.CreatePipelineEndpointAsResult(new CreatePipelineEndpointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePipelineEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -11995,6 +16794,8 @@ catch (ApiException<CreatePipelineEndpointError> ex)
 **OnSuccess**: <code>[CreatePipelineEndpointResponse](src/AmazonOpensearch/Models/CreatePipelineEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreatePipelineEndpointError](src/AmazonOpensearch/Errors/CreatePipelineEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePipelineEndpointResponse, CreatePipelineEndpointError&gt;&gt; CreatePipelineEndpointAsResult(CreatePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12043,6 +16844,33 @@ catch (ApiException<DeletePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.DeletePipelineAsResult(new DeletePipelineRequest
+{
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12061,6 +16889,8 @@ catch (ApiException<DeletePipelineError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeletePipelineError](src/AmazonOpensearch/Errors/DeletePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePipelineError&gt;&gt; DeletePipelineAsResult(DeletePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12112,6 +16942,33 @@ catch (ApiException<DeletePipelineEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.DeletePipelineEndpointAsResult(new DeletePipelineEndpointRequest
+{
+    EndpointId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12130,6 +16987,8 @@ catch (ApiException<DeletePipelineEndpointError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeletePipelineEndpointError](src/AmazonOpensearch/Errors/DeletePipelineEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeletePipelineEndpointError&gt;&gt; DeletePipelineEndpointAsResult(DeletePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12181,6 +17040,33 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.DeleteResourcePolicyAsResult(new DeleteResourcePolicyRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12199,6 +17085,8 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteResourcePolicyError](src/AmazonOpensearch/Errors/DeleteResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteResourcePolicyError&gt;&gt; DeleteResourcePolicyAsResult(DeleteResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12247,6 +17135,30 @@ catch (ApiException<GetPipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.GetPipelineAsResult(new GetPipelineRequest { PipelineName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12265,6 +17177,8 @@ catch (ApiException<GetPipelineError> ex)
 **OnSuccess**: <code>[GetPipelineResponse](src/AmazonOpensearch/Models/GetPipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPipelineError](src/AmazonOpensearch/Errors/GetPipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPipelineResponse, GetPipelineError&gt;&gt; GetPipelineAsResult(GetPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12316,6 +17230,33 @@ catch (ApiException<GetPipelineBlueprintError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.GetPipelineBlueprintAsResult(new GetPipelineBlueprintRequest
+{
+    BlueprintName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPipelineBlueprintResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12334,6 +17275,8 @@ catch (ApiException<GetPipelineBlueprintError> ex)
 **OnSuccess**: <code>[GetPipelineBlueprintResponse](src/AmazonOpensearch/Models/GetPipelineBlueprintResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPipelineBlueprintError](src/AmazonOpensearch/Errors/GetPipelineBlueprintError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPipelineBlueprintResponse, GetPipelineBlueprintError&gt;&gt; GetPipelineBlueprintAsResult(GetPipelineBlueprintRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12385,6 +17328,33 @@ catch (ApiException<GetPipelineChangeProgressError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.GetPipelineChangeProgressAsResult(new GetPipelineChangeProgressRequest
+{
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPipelineChangeProgressResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12403,6 +17373,8 @@ catch (ApiException<GetPipelineChangeProgressError> ex)
 **OnSuccess**: <code>[GetPipelineChangeProgressResponse](src/AmazonOpensearch/Models/GetPipelineChangeProgressResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPipelineChangeProgressError](src/AmazonOpensearch/Errors/GetPipelineChangeProgressError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPipelineChangeProgressResponse, GetPipelineChangeProgressError&gt;&gt; GetPipelineChangeProgressAsResult(GetPipelineChangeProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12454,6 +17426,33 @@ catch (ApiException<GetResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.GetResourcePolicyAsResult(new GetResourcePolicyRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetResourcePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12472,6 +17471,8 @@ catch (ApiException<GetResourcePolicyError> ex)
 **OnSuccess**: <code>[GetResourcePolicyResponse](src/AmazonOpensearch/Models/GetResourcePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetResourcePolicyError](src/AmazonOpensearch/Errors/GetResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetResourcePolicyResponse, GetResourcePolicyError&gt;&gt; GetResourcePolicyAsResult(GetResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12520,6 +17521,30 @@ catch (ApiException<ListPipelineBlueprintsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ListPipelineBlueprintsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelineBlueprintsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisInvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -12528,6 +17553,8 @@ catch (ApiException<ListPipelineBlueprintsError> ex)
 **OnSuccess**: <code>[ListPipelineBlueprintsResponse](src/AmazonOpensearch/Models/ListPipelineBlueprintsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPipelineBlueprintsError](src/AmazonOpensearch/Errors/ListPipelineBlueprintsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelineBlueprintsResponse, ListPipelineBlueprintsError&gt;&gt; ListPipelineBlueprintsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12576,6 +17603,30 @@ catch (ApiException<ListPipelineEndpointConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ListPipelineEndpointConnectionsAsResult(new ListPipelineEndpointConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelineEndpointConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12594,6 +17645,8 @@ catch (ApiException<ListPipelineEndpointConnectionsError> ex)
 **OnSuccess**: <code>[ListPipelineEndpointConnectionsResponse](src/AmazonOpensearch/Models/ListPipelineEndpointConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPipelineEndpointConnectionsError](src/AmazonOpensearch/Errors/ListPipelineEndpointConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelineEndpointConnectionsResponse, ListPipelineEndpointConnectionsError&gt;&gt; ListPipelineEndpointConnectionsAsResult(ListPipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12642,6 +17695,30 @@ catch (ApiException<ListPipelineEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ListPipelineEndpointsAsResult(new ListPipelineEndpointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelineEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12660,6 +17737,8 @@ catch (ApiException<ListPipelineEndpointsError> ex)
 **OnSuccess**: <code>[ListPipelineEndpointsResponse](src/AmazonOpensearch/Models/ListPipelineEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPipelineEndpointsError](src/AmazonOpensearch/Errors/ListPipelineEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelineEndpointsResponse, ListPipelineEndpointsError&gt;&gt; ListPipelineEndpointsAsResult(ListPipelineEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12708,6 +17787,30 @@ catch (ApiException<ListPipelinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ListPipelinesAsResult(new ListPipelinesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipelinesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisInvalidPaginationTokenException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisInvalidPaginationTokenException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12726,6 +17829,8 @@ catch (ApiException<ListPipelinesError> ex)
 **OnSuccess**: <code>[ListPipelinesResponse](src/AmazonOpensearch/Models/ListPipelinesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPipelinesError](src/AmazonOpensearch/Errors/ListPipelinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipelinesResponse, ListPipelinesError&gt;&gt; ListPipelinesAsResult(ListPipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12777,6 +17882,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type OsisListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12795,6 +17927,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[OsisListTagsForResourceResponse](src/AmazonOpensearch/Models/OsisListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonOpensearch/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;OsisListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12846,6 +17980,33 @@ catch (ApiException<PutResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.PutResourcePolicyAsResult(new PutResourcePolicyRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutResourcePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12864,6 +18025,8 @@ catch (ApiException<PutResourcePolicyError> ex)
 **OnSuccess**: <code>[PutResourcePolicyResponse](src/AmazonOpensearch/Models/PutResourcePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[PutResourcePolicyError](src/AmazonOpensearch/Errors/PutResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutResourcePolicyResponse, PutResourcePolicyError&gt;&gt; PutResourcePolicyAsResult(PutResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12912,6 +18075,31 @@ catch (ApiException<RevokePipelineEndpointConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.RevokePipelineEndpointConnectionsAsResult(
+    new RevokePipelineEndpointConnectionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevokePipelineEndpointConnectionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12930,6 +18118,8 @@ catch (ApiException<RevokePipelineEndpointConnectionsError> ex)
 **OnSuccess**: <code>[RevokePipelineEndpointConnectionsResponse](src/AmazonOpensearch/Models/RevokePipelineEndpointConnectionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RevokePipelineEndpointConnectionsError](src/AmazonOpensearch/Errors/RevokePipelineEndpointConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevokePipelineEndpointConnectionsResponse, RevokePipelineEndpointConnectionsError&gt;&gt; RevokePipelineEndpointConnectionsAsResult(RevokePipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -12978,6 +18168,30 @@ catch (ApiException<StartPipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.StartPipelineAsResult(new StartPipelineRequest { PipelineName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartPipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -12996,6 +18210,8 @@ catch (ApiException<StartPipelineError> ex)
 **OnSuccess**: <code>[StartPipelineResponse](src/AmazonOpensearch/Models/StartPipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StartPipelineError](src/AmazonOpensearch/Errors/StartPipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartPipelineResponse, StartPipelineError&gt;&gt; StartPipelineAsResult(StartPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13044,6 +18260,30 @@ catch (ApiException<StopPipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.StopPipelineAsResult(new StopPipelineRequest { PipelineName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopPipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13062,6 +18302,8 @@ catch (ApiException<StopPipelineError> ex)
 **OnSuccess**: <code>[StopPipelineResponse](src/AmazonOpensearch/Models/StopPipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[StopPipelineError](src/AmazonOpensearch/Errors/StopPipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopPipelineResponse, StopPipelineError&gt;&gt; StopPipelineAsResult(StopPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13110,6 +18352,30 @@ catch (ApiException<TagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.TagResource2AsResult(new TagResource2Request { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13128,6 +18394,8 @@ catch (ApiException<TagResource2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[TagResource2Error](src/AmazonOpensearch/Errors/TagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResource2Error&gt;&gt; TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13176,6 +18444,30 @@ catch (ApiException<UntagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.UntagResource2AsResult(new UntagResource2Request { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13194,6 +18486,8 @@ catch (ApiException<UntagResource2Error> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UntagResource2Error](src/AmazonOpensearch/Errors/UntagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResource2Error&gt;&gt; UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13242,6 +18536,33 @@ catch (ApiException<UpdatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.UpdatePipelineAsResult(new UpdatePipelineRequest
+{
+    PipelineName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13260,6 +18581,8 @@ catch (ApiException<UpdatePipelineError> ex)
 **OnSuccess**: <code>[UpdatePipelineResponse](src/AmazonOpensearch/Models/UpdatePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdatePipelineError](src/AmazonOpensearch/Errors/UpdatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePipelineResponse, UpdatePipelineError&gt;&gt; UpdatePipelineAsResult(UpdatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13308,6 +18631,30 @@ catch (ApiException<ValidatePipelineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Osis.ValidatePipelineAsResult(new ValidatePipelineRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ValidatePipelineResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetOsisValidationException(out var payload))
+    {
+        // TODO: Handle 'payload' of type OsisValidationException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13326,6 +18673,8 @@ catch (ApiException<ValidatePipelineError> ex)
 **OnSuccess**: <code>[ValidatePipelineResponse](src/AmazonOpensearch/Models/ValidatePipelineResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ValidatePipelineError](src/AmazonOpensearch/Errors/ValidatePipelineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ValidatePipelineResponse, ValidatePipelineError&gt;&gt; ValidatePipelineAsResult(ValidatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13382,6 +18731,34 @@ catch (ApiException<AssociatePackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.AssociatePackageAsResult(new AssociatePackageRequest
+{
+    PackageId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13400,6 +18777,8 @@ catch (ApiException<AssociatePackageError> ex)
 **OnSuccess**: <code>[AssociatePackageResponse](src/AmazonOpensearch/Models/AssociatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AssociatePackageError](src/AmazonOpensearch/Errors/AssociatePackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociatePackageResponse, AssociatePackageError&gt;&gt; AssociatePackageAsResult(AssociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13453,6 +18832,35 @@ catch (ApiException<AssociatePackageAmazonOpenSearchServicePackagesApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.AssociatePackageAmazonOpenSearchServicePackagesApiAsResult(
+    new AssociatePackageAmazonOpenSearchServicePackagesApiRequest
+    {
+        PackageId = "some example string",
+        DomainName = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13471,6 +18879,8 @@ catch (ApiException<AssociatePackageAmazonOpenSearchServicePackagesApiError> ex)
 **OnSuccess**: <code>[AssociatePackageResponse](src/AmazonOpensearch/Models/AssociatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AssociatePackageAmazonOpenSearchServicePackagesApiError](src/AmazonOpensearch/Errors/AssociatePackageAmazonOpenSearchServicePackagesApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociatePackageResponse, AssociatePackageAmazonOpenSearchServicePackagesApiError&gt;&gt; AssociatePackageAmazonOpenSearchServicePackagesApiAsResult(AssociatePackageAmazonOpenSearchServicePackagesApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13519,6 +18929,30 @@ catch (ApiException<AssociatePackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.AssociatePackagesAsResult(new AssociatePackagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AssociatePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13537,6 +18971,8 @@ catch (ApiException<AssociatePackagesError> ex)
 **OnSuccess**: <code>[AssociatePackagesResponse](src/AmazonOpensearch/Models/AssociatePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AssociatePackagesError](src/AmazonOpensearch/Errors/AssociatePackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AssociatePackagesResponse, AssociatePackagesError&gt;&gt; AssociatePackagesAsResult(AssociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13585,6 +19021,30 @@ catch (ApiException<CreatePackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.CreatePackageAsResult(new CreatePackageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13603,6 +19063,8 @@ catch (ApiException<CreatePackageError> ex)
 **OnSuccess**: <code>[CreatePackageResponse](src/AmazonOpensearch/Models/CreatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreatePackageError](src/AmazonOpensearch/Errors/CreatePackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePackageResponse, CreatePackageError&gt;&gt; CreatePackageAsResult(CreatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13651,6 +19113,30 @@ catch (ApiException<CreatePackage1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.CreatePackage1AsResult(new CreatePackage1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13669,6 +19155,8 @@ catch (ApiException<CreatePackage1Error> ex)
 **OnSuccess**: <code>[CreatePackageResponse](src/AmazonOpensearch/Models/CreatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreatePackage1Error](src/AmazonOpensearch/Errors/CreatePackage1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePackageResponse, CreatePackage1Error&gt;&gt; CreatePackage1AsResult(CreatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13717,6 +19205,33 @@ catch (ApiException<DeletePackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DeletePackageAsResult(new DeletePackageRequest
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13735,6 +19250,8 @@ catch (ApiException<DeletePackageError> ex)
 **OnSuccess**: <code>[DeletePackageResponse](src/AmazonOpensearch/Models/DeletePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeletePackageError](src/AmazonOpensearch/Errors/DeletePackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePackageResponse, DeletePackageError&gt;&gt; DeletePackageAsResult(DeletePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13786,6 +19303,33 @@ catch (ApiException<DeletePackage1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DeletePackage1AsResult(new DeletePackage1Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13804,6 +19348,8 @@ catch (ApiException<DeletePackage1Error> ex)
 **OnSuccess**: <code>[DeletePackageResponse](src/AmazonOpensearch/Models/DeletePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeletePackage1Error](src/AmazonOpensearch/Errors/DeletePackage1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePackageResponse, DeletePackage1Error&gt;&gt; DeletePackage1AsResult(DeletePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13852,6 +19398,30 @@ catch (ApiException<DescribePackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DescribePackagesAsResult(new DescribePackagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13870,6 +19440,8 @@ catch (ApiException<DescribePackagesError> ex)
 **OnSuccess**: <code>[DescribePackagesResponse](src/AmazonOpensearch/Models/DescribePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribePackagesError](src/AmazonOpensearch/Errors/DescribePackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePackagesResponse, DescribePackagesError&gt;&gt; DescribePackagesAsResult(DescribePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13918,6 +19490,30 @@ catch (ApiException<DescribePackages1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DescribePackages1AsResult(new DescribePackages1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsDescribePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -13936,6 +19532,8 @@ catch (ApiException<DescribePackages1Error> ex)
 **OnSuccess**: <code>[EsDescribePackagesResponse](src/AmazonOpensearch/Models/EsDescribePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribePackages1Error](src/AmazonOpensearch/Errors/DescribePackages1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsDescribePackagesResponse, DescribePackages1Error&gt;&gt; DescribePackages1AsResult(DescribePackages1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -13988,6 +19586,34 @@ catch (ApiException<DissociatePackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DissociatePackageAsResult(new DissociatePackageRequest
+{
+    PackageId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DissociatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14006,6 +19632,8 @@ catch (ApiException<DissociatePackageError> ex)
 **OnSuccess**: <code>[DissociatePackageResponse](src/AmazonOpensearch/Models/DissociatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DissociatePackageError](src/AmazonOpensearch/Errors/DissociatePackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DissociatePackageResponse, DissociatePackageError&gt;&gt; DissociatePackageAsResult(DissociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14058,6 +19686,34 @@ catch (ApiException<DissociatePackage1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DissociatePackage1AsResult(new DissociatePackage1Request
+{
+    PackageId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DissociatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14076,6 +19732,8 @@ catch (ApiException<DissociatePackage1Error> ex)
 **OnSuccess**: <code>[DissociatePackageResponse](src/AmazonOpensearch/Models/DissociatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DissociatePackage1Error](src/AmazonOpensearch/Errors/DissociatePackage1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DissociatePackageResponse, DissociatePackage1Error&gt;&gt; DissociatePackage1AsResult(DissociatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14124,6 +19782,30 @@ catch (ApiException<DissociatePackagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.DissociatePackagesAsResult(new DissociatePackagesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DissociatePackagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14142,6 +19824,8 @@ catch (ApiException<DissociatePackagesError> ex)
 **OnSuccess**: <code>[DissociatePackagesResponse](src/AmazonOpensearch/Models/DissociatePackagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DissociatePackagesError](src/AmazonOpensearch/Errors/DissociatePackagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DissociatePackagesResponse, DissociatePackagesError&gt;&gt; DissociatePackagesAsResult(DissociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14193,6 +19877,33 @@ catch (ApiException<GetPackageVersionHistory12Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.GetPackageVersionHistory12AsResult(new GetPackageVersionHistory12Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsGetPackageVersionHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14211,6 +19922,8 @@ catch (ApiException<GetPackageVersionHistory12Error> ex)
 **OnSuccess**: <code>[EsGetPackageVersionHistoryResponse](src/AmazonOpensearch/Models/EsGetPackageVersionHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPackageVersionHistory12Error](src/AmazonOpensearch/Errors/GetPackageVersionHistory12Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsGetPackageVersionHistoryResponse, GetPackageVersionHistory12Error&gt;&gt; GetPackageVersionHistory12AsResult(GetPackageVersionHistory12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14262,6 +19975,33 @@ catch (ApiException<GetPackageVersionHistory2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.GetPackageVersionHistory2AsResult(new GetPackageVersionHistory2Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPackageVersionHistoryResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14280,6 +20020,8 @@ catch (ApiException<GetPackageVersionHistory2Error> ex)
 **OnSuccess**: <code>[GetPackageVersionHistoryResponse](src/AmazonOpensearch/Models/GetPackageVersionHistoryResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetPackageVersionHistory2Error](src/AmazonOpensearch/Errors/GetPackageVersionHistory2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPackageVersionHistoryResponse, GetPackageVersionHistory2Error&gt;&gt; GetPackageVersionHistory2AsResult(GetPackageVersionHistory2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14331,6 +20073,33 @@ catch (ApiException<ListDomainsForPackage12Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.ListDomainsForPackage12AsResult(new ListDomainsForPackage12Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListDomainsForPackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14349,6 +20118,8 @@ catch (ApiException<ListDomainsForPackage12Error> ex)
 **OnSuccess**: <code>[EsListDomainsForPackageResponse](src/AmazonOpensearch/Models/EsListDomainsForPackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainsForPackage12Error](src/AmazonOpensearch/Errors/ListDomainsForPackage12Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListDomainsForPackageResponse, ListDomainsForPackage12Error&gt;&gt; ListDomainsForPackage12AsResult(ListDomainsForPackage12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14400,6 +20171,33 @@ catch (ApiException<ListDomainsForPackage2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.ListDomainsForPackage2AsResult(new ListDomainsForPackage2Request
+{
+    PackageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainsForPackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14418,6 +20216,8 @@ catch (ApiException<ListDomainsForPackage2Error> ex)
 **OnSuccess**: <code>[ListDomainsForPackageResponse](src/AmazonOpensearch/Models/ListDomainsForPackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListDomainsForPackage2Error](src/AmazonOpensearch/Errors/ListDomainsForPackage2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainsForPackageResponse, ListDomainsForPackage2Error&gt;&gt; ListDomainsForPackage2AsResult(ListDomainsForPackage2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14469,6 +20269,33 @@ catch (ApiException<ListPackagesForDomain12Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.ListPackagesForDomain12AsResult(new ListPackagesForDomain12Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListPackagesForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14487,6 +20314,8 @@ catch (ApiException<ListPackagesForDomain12Error> ex)
 **OnSuccess**: <code>[EsListPackagesForDomainResponse](src/AmazonOpensearch/Models/EsListPackagesForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPackagesForDomain12Error](src/AmazonOpensearch/Errors/ListPackagesForDomain12Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListPackagesForDomainResponse, ListPackagesForDomain12Error&gt;&gt; ListPackagesForDomain12AsResult(ListPackagesForDomain12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14538,6 +20367,33 @@ catch (ApiException<ListPackagesForDomain2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.ListPackagesForDomain2AsResult(new ListPackagesForDomain2Request
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPackagesForDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14556,6 +20412,8 @@ catch (ApiException<ListPackagesForDomain2Error> ex)
 **OnSuccess**: <code>[ListPackagesForDomainResponse](src/AmazonOpensearch/Models/ListPackagesForDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListPackagesForDomain2Error](src/AmazonOpensearch/Errors/ListPackagesForDomain2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPackagesForDomainResponse, ListPackagesForDomain2Error&gt;&gt; ListPackagesForDomain2AsResult(ListPackagesForDomain2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14604,6 +20462,30 @@ catch (ApiException<UpdatePackageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.UpdatePackageAsResult(new UpdatePackageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14622,6 +20504,8 @@ catch (ApiException<UpdatePackageError> ex)
 **OnSuccess**: <code>[UpdatePackageResponse](src/AmazonOpensearch/Models/UpdatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdatePackageError](src/AmazonOpensearch/Errors/UpdatePackageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePackageResponse, UpdatePackageError&gt;&gt; UpdatePackageAsResult(UpdatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14670,6 +20554,30 @@ catch (ApiException<UpdatePackage1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.UpdatePackage1AsResult(new UpdatePackage1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePackageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14688,6 +20596,8 @@ catch (ApiException<UpdatePackage1Error> ex)
 **OnSuccess**: <code>[UpdatePackageResponse](src/AmazonOpensearch/Models/UpdatePackageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdatePackage1Error](src/AmazonOpensearch/Errors/UpdatePackage1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePackageResponse, UpdatePackage1Error&gt;&gt; UpdatePackage1AsResult(UpdatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14736,6 +20646,30 @@ catch (ApiException<UpdatePackageScopeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Packages.UpdatePackageScopeAsResult(new UpdatePackageScopeRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePackageScopeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14754,6 +20688,8 @@ catch (ApiException<UpdatePackageScopeError> ex)
 **OnSuccess**: <code>[UpdatePackageScopeResponse](src/AmazonOpensearch/Models/UpdatePackageScopeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdatePackageScopeError](src/AmazonOpensearch/Errors/UpdatePackageScopeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePackageScopeResponse, UpdatePackageScopeError&gt;&gt; UpdatePackageScopeAsResult(UpdatePackageScopeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14809,6 +20745,33 @@ catch (ApiException<AddReplicationPeerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.AddReplicationPeerAsResult(new AddReplicationPeerRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddReplicationPeerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14827,6 +20790,8 @@ catch (ApiException<AddReplicationPeerError> ex)
 **OnSuccess**: <code>[AddReplicationPeerResponse](src/AmazonOpensearch/Models/AddReplicationPeerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AddReplicationPeerError](src/AmazonOpensearch/Errors/AddReplicationPeerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddReplicationPeerResponse, AddReplicationPeerError&gt;&gt; AddReplicationPeerAsResult(AddReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14878,6 +20843,33 @@ catch (ApiException<DescribeDomainReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.DescribeDomainReplicationAsResult(new DescribeDomainReplicationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDomainReplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14896,6 +20888,8 @@ catch (ApiException<DescribeDomainReplicationError> ex)
 **OnSuccess**: <code>[DescribeDomainReplicationResponse](src/AmazonOpensearch/Models/DescribeDomainReplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DescribeDomainReplicationError](src/AmazonOpensearch/Errors/DescribeDomainReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDomainReplicationResponse, DescribeDomainReplicationError&gt;&gt; DescribeDomainReplicationAsResult(DescribeDomainReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -14947,6 +20941,33 @@ catch (ApiException<FailoverReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.FailoverReplicationAsResult(new FailoverReplicationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FailoverReplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -14965,6 +20986,8 @@ catch (ApiException<FailoverReplicationError> ex)
 **OnSuccess**: <code>[FailoverReplicationResponse](src/AmazonOpensearch/Models/FailoverReplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[FailoverReplicationError](src/AmazonOpensearch/Errors/FailoverReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FailoverReplicationResponse, FailoverReplicationError&gt;&gt; FailoverReplicationAsResult(FailoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15016,6 +21039,33 @@ catch (ApiException<RemoveReplicationPeerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.RemoveReplicationPeerAsResult(new RemoveReplicationPeerRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveReplicationPeerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15034,6 +21084,8 @@ catch (ApiException<RemoveReplicationPeerError> ex)
 **OnSuccess**: <code>[RemoveReplicationPeerResponse](src/AmazonOpensearch/Models/RemoveReplicationPeerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RemoveReplicationPeerError](src/AmazonOpensearch/Errors/RemoveReplicationPeerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveReplicationPeerResponse, RemoveReplicationPeerError&gt;&gt; RemoveReplicationPeerAsResult(RemoveReplicationPeerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15085,6 +21137,33 @@ catch (ApiException<SwitchoverReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Replication.SwitchoverReplicationAsResult(new SwitchoverReplicationRequest
+{
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SwitchoverReplicationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15103,6 +21182,8 @@ catch (ApiException<SwitchoverReplicationError> ex)
 **OnSuccess**: <code>[SwitchoverReplicationResponse](src/AmazonOpensearch/Models/SwitchoverReplicationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[SwitchoverReplicationError](src/AmazonOpensearch/Errors/SwitchoverReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SwitchoverReplicationResponse, SwitchoverReplicationError&gt;&gt; SwitchoverReplicationAsResult(SwitchoverReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15157,6 +21238,29 @@ catch (ApiException<CreateSecurityConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfig.CreateSecurityConfigAsResult(new CreateSecurityConfigOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceSecurityConfigApi.OpenSearchServerlessCreateSecurityConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15175,6 +21279,8 @@ catch (ApiException<CreateSecurityConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateSecurityConfigError](src/AmazonOpensearch/Errors/CreateSecurityConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSecurityConfigError&gt;&gt; CreateSecurityConfigAsResult(CreateSecurityConfigOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15225,6 +21331,29 @@ catch (ApiException<DeleteSecurityConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfig.DeleteSecurityConfigAsResult(new DeleteSecurityConfigOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteSecurityConfig.OpenSearchServerlessDeleteSecurityConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15243,6 +21372,8 @@ catch (ApiException<DeleteSecurityConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteSecurityConfigError](src/AmazonOpensearch/Errors/DeleteSecurityConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSecurityConfigError&gt;&gt; DeleteSecurityConfigAsResult(DeleteSecurityConfigOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15293,6 +21424,29 @@ catch (ApiException<GetSecurityConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfig.GetSecurityConfigAsResult(new GetSecurityConfigOperationRequest
+{
+    XAmzTarget = XAmzTargetGetSecurityConfig.OpenSearchServerlessGetSecurityConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15311,6 +21465,8 @@ catch (ApiException<GetSecurityConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetSecurityConfigError](src/AmazonOpensearch/Errors/GetSecurityConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSecurityConfigError&gt;&gt; GetSecurityConfigAsResult(GetSecurityConfigOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15361,6 +21517,29 @@ catch (ApiException<ListSecurityConfigsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfig.ListSecurityConfigsAsResult(new ListSecurityConfigsOperationRequest
+{
+    XAmzTarget = XAmzTargetListSecurityConfigs.OpenSearchServerlessListSecurityConfigs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15379,6 +21558,8 @@ catch (ApiException<ListSecurityConfigsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListSecurityConfigsError](src/AmazonOpensearch/Errors/ListSecurityConfigsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSecurityConfigsError&gt;&gt; ListSecurityConfigsAsResult(ListSecurityConfigsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15429,6 +21610,29 @@ catch (ApiException<UpdateSecurityConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityConfig.UpdateSecurityConfigAsResult(new UpdateSecurityConfigOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateSecurityConfig.OpenSearchServerlessUpdateSecurityConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15447,6 +21651,8 @@ catch (ApiException<UpdateSecurityConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateSecurityConfigError](src/AmazonOpensearch/Errors/UpdateSecurityConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSecurityConfigError&gt;&gt; UpdateSecurityConfigAsResult(UpdateSecurityConfigOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15501,6 +21707,29 @@ catch (ApiException<CreateSecurityPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityPolicy.CreateSecurityPolicyAsResult(new CreateSecurityPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceSecurityPolicyApi.OpenSearchServerlessCreateSecurityPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15519,6 +21748,8 @@ catch (ApiException<CreateSecurityPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[CreateSecurityPolicyError](src/AmazonOpensearch/Errors/CreateSecurityPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSecurityPolicyError&gt;&gt; CreateSecurityPolicyAsResult(CreateSecurityPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15569,6 +21800,29 @@ catch (ApiException<DeleteSecurityPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityPolicy.DeleteSecurityPolicyAsResult(new DeleteSecurityPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteSecurityPolicy.OpenSearchServerlessDeleteSecurityPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15587,6 +21841,8 @@ catch (ApiException<DeleteSecurityPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[DeleteSecurityPolicyError](src/AmazonOpensearch/Errors/DeleteSecurityPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSecurityPolicyError&gt;&gt; DeleteSecurityPolicyAsResult(DeleteSecurityPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15637,6 +21893,29 @@ catch (ApiException<GetSecurityPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityPolicy.GetSecurityPolicyAsResult(new GetSecurityPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetGetSecurityPolicy.OpenSearchServerlessGetSecurityPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15655,6 +21934,8 @@ catch (ApiException<GetSecurityPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[GetSecurityPolicyError](src/AmazonOpensearch/Errors/GetSecurityPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSecurityPolicyError&gt;&gt; GetSecurityPolicyAsResult(GetSecurityPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15705,6 +21986,29 @@ catch (ApiException<ListSecurityPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityPolicy.ListSecurityPoliciesAsResult(new ListSecurityPoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetListSecurityPolicies.OpenSearchServerlessListSecurityPolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15723,6 +22027,8 @@ catch (ApiException<ListSecurityPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListSecurityPoliciesError](src/AmazonOpensearch/Errors/ListSecurityPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSecurityPoliciesError&gt;&gt; ListSecurityPoliciesAsResult(ListSecurityPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15773,6 +22079,29 @@ catch (ApiException<UpdateSecurityPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SecurityPolicy.UpdateSecurityPolicyAsResult(new UpdateSecurityPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateSecurityPolicy.OpenSearchServerlessUpdateSecurityPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15791,6 +22120,8 @@ catch (ApiException<UpdateSecurityPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[UpdateSecurityPolicyError](src/AmazonOpensearch/Errors/UpdateSecurityPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSecurityPolicyError&gt;&gt; UpdateSecurityPolicyAsResult(UpdateSecurityPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15843,6 +22174,30 @@ catch (ApiException<AddTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.AddTagsAsResult(new AddTagsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15861,6 +22216,8 @@ catch (ApiException<AddTagsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AddTagsError](src/AmazonOpensearch/Errors/AddTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AddTagsError&gt;&gt; AddTagsAsResult(AddTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15909,6 +22266,30 @@ catch (ApiException<AddTags1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.AddTags1AsResult(new AddTags1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15927,6 +22308,8 @@ catch (ApiException<AddTags1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[AddTags1Error](src/AmazonOpensearch/Errors/AddTags1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, AddTags1Error&gt;&gt; AddTags1AsResult(AddTags1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -15975,6 +22358,30 @@ catch (ApiException<ListTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsAsResult(new ListTagsRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -15993,6 +22400,8 @@ catch (ApiException<ListTagsError> ex)
 **OnSuccess**: <code>[ListTagsResponse](src/AmazonOpensearch/Models/ListTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListTagsError](src/AmazonOpensearch/Errors/ListTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsResponse, ListTagsError&gt;&gt; ListTagsAsResult(ListTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16041,6 +22450,30 @@ catch (ApiException<ListTags1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTags1AsResult(new ListTags1Request { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EsListTagsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16059,6 +22492,8 @@ catch (ApiException<ListTags1Error> ex)
 **OnSuccess**: <code>[EsListTagsResponse](src/AmazonOpensearch/Models/EsListTagsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListTags1Error](src/AmazonOpensearch/Errors/ListTags1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EsListTagsResponse, ListTags1Error&gt;&gt; ListTags1AsResult(ListTags1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16109,6 +22544,29 @@ catch (ApiException<ListTagsForResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResource2AsResult(new ListTagsForResource2Request
+{
+    XAmzTarget = XAmzTargetAmazonOpenSearchServiceTagsApi.OpenSearchServerlessListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16127,6 +22585,8 @@ catch (ApiException<ListTagsForResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource2Error](src/AmazonOpensearch/Errors/ListTagsForResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResource2Error&gt;&gt; ListTagsForResource2AsResult(ListTagsForResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16179,6 +22639,30 @@ catch (ApiException<RemoveTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagsRemoval.RemoveTagsAsResult(new RemoveTagsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16197,6 +22681,8 @@ catch (ApiException<RemoveTagsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsError](src/AmazonOpensearch/Errors/RemoveTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RemoveTagsError&gt;&gt; RemoveTagsAsResult(RemoveTagsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -16245,6 +22731,30 @@ catch (ApiException<RemoveTags1Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagsRemoval.RemoveTags1AsResult(new RemoveTags1Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBaseException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BaseException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -16263,6 +22773,8 @@ catch (ApiException<RemoveTags1Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonOpensearch/Core/Exceptions/ApiException.cs)&lt;[RemoveTags1Error](src/AmazonOpensearch/Errors/RemoveTags1Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, RemoveTags1Error&gt;&gt; RemoveTags1AsResult(RemoveTags1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

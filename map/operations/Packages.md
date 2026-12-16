@@ -13,6 +13,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `AssociatePackage(AssociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`, `DomainName`
 - **Returns**: `AssociatePackageResponse`
+- **Result**: `Task<ApiResult<AssociatePackageResponse, AssociatePackageError>> AssociatePackageAsResult(AssociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociatePackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `AssociatePackageAmazonOpenSearchServicePackagesApi(AssociatePackageAmazonOpenSearchServicePackagesApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`, `DomainName`
 - **Returns**: `AssociatePackageResponse`
+- **Result**: `Task<ApiResult<AssociatePackageResponse, AssociatePackageAmazonOpenSearchServicePackagesApiError>> AssociatePackageAmazonOpenSearchServicePackagesApiAsResult(AssociatePackageAmazonOpenSearchServicePackagesApiRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociatePackageAmazonOpenSearchServicePackagesApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `AssociatePackages(AssociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `AssociatePackagesResponse`
+- **Result**: `Task<ApiResult<AssociatePackagesResponse, AssociatePackagesError>> AssociatePackagesAsResult(AssociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociatePackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreatePackage(CreatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePackageResponse`
+- **Result**: `Task<ApiResult<CreatePackageResponse, CreatePackageError>> CreatePackageAsResult(CreatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreatePackage1(CreatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePackageResponse`
+- **Result**: `Task<ApiResult<CreatePackageResponse, CreatePackage1Error>> CreatePackage1AsResult(CreatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePackage1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +118,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `DeletePackage(DeletePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`
 - **Returns**: `DeletePackageResponse`
+- **Result**: `Task<ApiResult<DeletePackageResponse, DeletePackageError>> DeletePackageAsResult(DeletePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -133,6 +139,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `DeletePackage1(DeletePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`
 - **Returns**: `DeletePackageResponse`
+- **Result**: `Task<ApiResult<DeletePackageResponse, DeletePackage1Error>> DeletePackage1AsResult(DeletePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePackage1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -152,6 +159,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribePackages(DescribePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribePackagesResponse`
+- **Result**: `Task<ApiResult<DescribePackagesResponse, DescribePackagesError>> DescribePackagesAsResult(DescribePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -172,6 +180,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribePackages1(DescribePackages1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `EsDescribePackagesResponse`
+- **Result**: `Task<ApiResult<EsDescribePackagesResponse, DescribePackages1Error>> DescribePackages1AsResult(DescribePackages1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePackages1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -193,6 +202,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `DissociatePackage(DissociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`, `DomainName`
 - **Returns**: `DissociatePackageResponse`
+- **Result**: `Task<ApiResult<DissociatePackageResponse, DissociatePackageError>> DissociatePackageAsResult(DissociatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DissociatePackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +223,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Signature**: `DissociatePackage1(DissociatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PackageId`, `DomainName`
 - **Returns**: `DissociatePackageResponse`
+- **Result**: `Task<ApiResult<DissociatePackageResponse, DissociatePackage1Error>> DissociatePackage1AsResult(DissociatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DissociatePackage1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -232,6 +243,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `DissociatePackages(DissociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DissociatePackagesResponse`
+- **Result**: `Task<ApiResult<DissociatePackagesResponse, DissociatePackagesError>> DissociatePackagesAsResult(DissociatePackagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DissociatePackagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -253,6 +265,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsGetPackageVersionHistoryResponse`
+- **Result**: `Task<ApiResult<EsGetPackageVersionHistoryResponse, GetPackageVersionHistory12Error>> GetPackageVersionHistory12AsResult(GetPackageVersionHistory12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPackageVersionHistory12Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -274,6 +287,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `GetPackageVersionHistoryResponse`
+- **Result**: `Task<ApiResult<GetPackageVersionHistoryResponse, GetPackageVersionHistory2Error>> GetPackageVersionHistory2AsResult(GetPackageVersionHistory2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPackageVersionHistory2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -295,6 +309,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsListDomainsForPackageResponse`
+- **Result**: `Task<ApiResult<EsListDomainsForPackageResponse, ListDomainsForPackage12Error>> ListDomainsForPackage12AsResult(ListDomainsForPackage12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainsForPackage12Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -316,6 +331,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDomainsForPackageResponse`
+- **Result**: `Task<ApiResult<ListDomainsForPackageResponse, ListDomainsForPackage2Error>> ListDomainsForPackage2AsResult(ListDomainsForPackage2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainsForPackage2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -337,6 +353,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsListPackagesForDomainResponse`
+- **Result**: `Task<ApiResult<EsListPackagesForDomainResponse, ListPackagesForDomain12Error>> ListPackagesForDomain12AsResult(ListPackagesForDomain12Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPackagesForDomain12Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -358,6 +375,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPackagesForDomainResponse`
+- **Result**: `Task<ApiResult<ListPackagesForDomainResponse, ListPackagesForDomain2Error>> ListPackagesForDomain2AsResult(ListPackagesForDomain2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPackagesForDomain2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -377,6 +395,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdatePackage(UpdatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdatePackageResponse`
+- **Result**: `Task<ApiResult<UpdatePackageResponse, UpdatePackageError>> UpdatePackageAsResult(UpdatePackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -397,6 +416,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdatePackage1(UpdatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdatePackageResponse`
+- **Result**: `Task<ApiResult<UpdatePackageResponse, UpdatePackage1Error>> UpdatePackage1AsResult(UpdatePackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePackage1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -417,6 +437,7 @@ Accessor: `client.Packages` · Source: `src/AmazonOpensearch/Api/Packages.cs` ·
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdatePackageScope(UpdatePackageScopeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdatePackageScopeResponse`
+- **Result**: `Task<ApiResult<UpdatePackageScopeResponse, UpdatePackageScopeError>> UpdatePackageScopeAsResult(UpdatePackageScopeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePackageScopeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

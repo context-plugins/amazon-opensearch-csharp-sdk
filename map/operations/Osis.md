@@ -12,6 +12,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreatePipeline(CreatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePipelineResponse`
+- **Result**: `Task<ApiResult<CreatePipelineResponse, CreatePipelineError>> CreatePipelineAsResult(CreatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreatePipelineEndpoint(CreatePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreatePipelineEndpointResponse`
+- **Result**: `Task<ApiResult<CreatePipelineEndpointResponse, CreatePipelineEndpointError>> CreatePipelineEndpointAsResult(CreatePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePipelineEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `DeletePipeline(DeletePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePipelineError>> DeletePipelineAsResult(DeletePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisConflictException([NotNullWhen(true)] out OsisConflictException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `DeletePipelineEndpoint(DeletePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EndpointId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePipelineEndpointError>> DeletePipelineEndpointAsResult(DeletePipelineEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePipelineEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `DeleteResourcePolicy(DeleteResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteResourcePolicyError>> DeleteResourcePolicyAsResult(DeleteResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteResourcePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -114,6 +119,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `GetPipeline(GetPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `GetPipelineResponse`
+- **Result**: `Task<ApiResult<GetPipelineResponse, GetPipelineError>> GetPipelineAsResult(GetPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -136,6 +142,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
   - required: `BlueprintName`
 - **Query params (wire ← C#)**: `format` ← `Format`
 - **Returns**: `GetPipelineBlueprintResponse`
+- **Result**: `Task<ApiResult<GetPipelineBlueprintResponse, GetPipelineBlueprintError>> GetPipelineBlueprintAsResult(GetPipelineBlueprintRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPipelineBlueprintError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -157,6 +164,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `GetPipelineChangeProgress(GetPipelineChangeProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `GetPipelineChangeProgressResponse`
+- **Result**: `Task<ApiResult<GetPipelineChangeProgressResponse, GetPipelineChangeProgressError>> GetPipelineChangeProgressAsResult(GetPipelineChangeProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPipelineChangeProgressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -178,6 +186,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `GetResourcePolicy(GetResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `GetResourcePolicyResponse`
+- **Result**: `Task<ApiResult<GetResourcePolicyResponse, GetResourcePolicyError>> GetResourcePolicyAsResult(GetResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetResourcePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -198,6 +207,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListPipelineBlueprints(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListPipelineBlueprintsResponse`
+- **Result**: `Task<ApiResult<ListPipelineBlueprintsResponse, ListPipelineBlueprintsError>> ListPipelineBlueprintsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPipelineBlueprintsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisInvalidPaginationTokenException([NotNullWhen(true)] out OsisInvalidPaginationTokenException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -217,6 +227,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `ListPipelineEndpointConnections(ListPipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPipelineEndpointConnectionsResponse`
+- **Result**: `Task<ApiResult<ListPipelineEndpointConnectionsResponse, ListPipelineEndpointConnectionsError>> ListPipelineEndpointConnectionsAsResult(ListPipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPipelineEndpointConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +248,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `ListPipelineEndpoints(ListPipelineEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPipelineEndpointsResponse`
+- **Result**: `Task<ApiResult<ListPipelineEndpointsResponse, ListPipelineEndpointsError>> ListPipelineEndpointsAsResult(ListPipelineEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPipelineEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -257,6 +269,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `ListPipelines(ListPipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPipelinesResponse`
+- **Result**: `Task<ApiResult<ListPipelinesResponse, ListPipelinesError>> ListPipelinesAsResult(ListPipelinesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPipelinesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisInvalidPaginationTokenException([NotNullWhen(true)] out OsisInvalidPaginationTokenException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -278,6 +291,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
   - required: `Arn`
 - **Query params (wire ← C#)**: `arn` ← `Arn`
 - **Returns**: `OsisListTagsForResourceResponse`
+- **Result**: `Task<ApiResult<OsisListTagsForResourceResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -299,6 +313,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `PutResourcePolicy(PutResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ResourceArn`
 - **Returns**: `PutResourcePolicyResponse`
+- **Result**: `Task<ApiResult<PutResourcePolicyResponse, PutResourcePolicyError>> PutResourcePolicyAsResult(PutResourcePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutResourcePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -320,6 +335,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `RevokePipelineEndpointConnections(RevokePipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RevokePipelineEndpointConnectionsResponse`
+- **Result**: `Task<ApiResult<RevokePipelineEndpointConnectionsResponse, RevokePipelineEndpointConnectionsError>> RevokePipelineEndpointConnectionsAsResult(RevokePipelineEndpointConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokePipelineEndpointConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -341,6 +357,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `StartPipeline(StartPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `StartPipelineResponse`
+- **Result**: `Task<ApiResult<StartPipelineResponse, StartPipelineError>> StartPipelineAsResult(StartPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartPipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisConflictException([NotNullWhen(true)] out OsisConflictException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -362,6 +379,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `StopPipeline(StopPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `StopPipelineResponse`
+- **Result**: `Task<ApiResult<StopPipelineResponse, StopPipelineError>> StopPipelineAsResult(StopPipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopPipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisConflictException([NotNullWhen(true)] out OsisConflictException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -384,6 +402,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
   - required: `Arn`
 - **Query params (wire ← C#)**: `arn` ← `Arn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagResource2Error>> TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -406,6 +425,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
   - required: `Arn`
 - **Query params (wire ← C#)**: `arn` ← `Arn`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UntagResource2Error>> UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -427,6 +447,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Signature**: `UpdatePipeline(UpdatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PipelineName`
 - **Returns**: `UpdatePipelineResponse`
+- **Result**: `Task<ApiResult<UpdatePipelineResponse, UpdatePipelineError>> UpdatePipelineAsResult(UpdatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisResourceNotFoundException([NotNullWhen(true)] out OsisResourceNotFoundException? value)` [404] · `TryGetOsisConflictException([NotNullWhen(true)] out OsisConflictException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -448,6 +469,7 @@ Accessor: `client.Osis` · Source: `src/AmazonOpensearch/Api/Osis.cs` · 22 oper
 - **Auth**: `options.Sigv4`
 - **Signature**: `ValidatePipeline(ValidatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ValidatePipelineResponse`
+- **Result**: `Task<ApiResult<ValidatePipelineResponse, ValidatePipelineError>> ValidatePipelineAsResult(ValidatePipelineRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidatePipelineError>` — **Case A (typed)**
 - **Error accessors**: `TryGetOsisValidationException([NotNullWhen(true)] out OsisValidationException? value)` [400] · `TryGetOsisAccessDeniedException([NotNullWhen(true)] out OsisAccessDeniedException? value)` [403] · `TryGetOsisDisabledOperationException([NotNullWhen(true)] out OsisDisabledOperationException? value)` [409] · `TryGetOsisInternalException([NotNullWhen(true)] out OsisInternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

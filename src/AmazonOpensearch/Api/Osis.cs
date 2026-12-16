@@ -56,6 +56,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Create Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreatePipelineResponse"/> of <see cref="CreatePipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an OpenSearch Ingestion pipeline. For more information, see Creating Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<CreatePipelineResponse, CreatePipelineError>> CreatePipelineAsResult(CreatePipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/createPipeline"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreatePipelineResponse>(),
+            CreatePipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create Pipeline Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/createPipelineEndpoint"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreatePipelineEndpointResponse>(),
+            CreatePipelineEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Pipeline Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreatePipelineEndpointResponse"/> of <see cref="CreatePipelineEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a VPC endpoint for an OpenSearch Ingestion pipeline. Pipeline endpoints allow you to ingest data from your VPC into pipelines that you have access to.
+    /// </remarks>
+    public Task<ApiResult<CreatePipelineEndpointResponse, CreatePipelineEndpointError>> CreatePipelineEndpointAsResult(CreatePipelineEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/createPipelineEndpoint"),
             [],
             [],
@@ -110,6 +162,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Delete Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeletePipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes an OpenSearch Ingestion pipeline. For more information, see Deleting Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePipelineError>> DeletePipelineAsResult(DeletePipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/deletePipeline/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeletePipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Pipeline Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/deletePipelineEndpoint/{EndpointId}"),
+            [new TemplateParam("EndpointId", request.EndpointId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeletePipelineEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Pipeline Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeletePipelineEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a VPC endpoint for an OpenSearch Ingestion pipeline.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeletePipelineEndpointError>> DeletePipelineEndpointAsResult(DeletePipelineEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/deletePipelineEndpoint/{EndpointId}"),
             [new TemplateParam("EndpointId", request.EndpointId)],
             [],
@@ -164,6 +268,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Delete Resource Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteResourcePolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a resource-based policy from an OpenSearch Ingestion resource.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteResourcePolicyError>> DeleteResourcePolicyAsResult(DeleteResourcePolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/resourcePolicy/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteResourcePolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Pipeline
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -178,6 +308,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/getPipeline/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetPipelineResponse>(),
+            GetPipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetPipelineResponse"/> of <see cref="GetPipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about an OpenSearch Ingestion pipeline.
+    /// </remarks>
+    public Task<ApiResult<GetPipelineResponse, GetPipelineError>> GetPipelineAsResult(GetPipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/getPipeline/{PipelineName}"),
             [new TemplateParam("PipelineName", request.PipelineName)],
             [],
@@ -218,6 +374,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Get Pipeline Blueprint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetPipelineBlueprintResponse"/> of <see cref="GetPipelineBlueprintError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a specific blueprint for OpenSearch Ingestion. Blueprints are templates for the configuration needed for a CreatePipeline request. For more information, see Using blueprints to create a pipeline.
+    /// </remarks>
+    public Task<ApiResult<GetPipelineBlueprintResponse, GetPipelineBlueprintError>> GetPipelineBlueprintAsResult(GetPipelineBlueprintRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/getPipelineBlueprint/{BlueprintName}"),
+            [new TemplateParam("BlueprintName", request.BlueprintName)],
+            [new Param("format", request.Format)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetPipelineBlueprintResponse>(),
+            GetPipelineBlueprintError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Pipeline Change Progress
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -232,6 +414,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/getPipelineChangeProgress/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetPipelineChangeProgressResponse>(),
+            GetPipelineChangeProgressError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Pipeline Change Progress
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetPipelineChangeProgressResponse"/> of <see cref="GetPipelineChangeProgressError"/> instance.</returns>
+    /// <remarks>
+    /// Returns progress information for the current change happening on an OpenSearch Ingestion pipeline. Currently, this operation only returns information when a pipeline is being created. For more information, see Tracking the status of pipeline creation.
+    /// </remarks>
+    public Task<ApiResult<GetPipelineChangeProgressResponse, GetPipelineChangeProgressError>> GetPipelineChangeProgressAsResult(GetPipelineChangeProgressRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/getPipelineChangeProgress/{PipelineName}"),
             [new TemplateParam("PipelineName", request.PipelineName)],
             [],
@@ -272,6 +480,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Get Resource Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetResourcePolicyResponse"/> of <see cref="GetResourcePolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves the resource-based policy attached to an OpenSearch Ingestion resource.
+    /// </remarks>
+    public Task<ApiResult<GetResourcePolicyResponse, GetResourcePolicyError>> GetResourcePolicyAsResult(GetResourcePolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/resourcePolicy/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetResourcePolicyResponse>(),
+            GetResourcePolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Pipeline Blueprints
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -284,6 +518,30 @@ public sealed class Osis
     public Task<ListPipelineBlueprintsResponse> ListPipelineBlueprints(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/listPipelineBlueprints"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListPipelineBlueprintsResponse>(),
+            ListPipelineBlueprintsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Pipeline Blueprints
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListPipelineBlueprintsResponse"/> of <see cref="ListPipelineBlueprintsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a list of all available blueprints for Data Prepper. For more information, see Using blueprints to create a pipeline.
+    /// </remarks>
+    public Task<ApiResult<ListPipelineBlueprintsResponse, ListPipelineBlueprintsError>> ListPipelineBlueprintsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/listPipelineBlueprints"),
             [],
             [],
@@ -324,6 +582,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// List Pipeline Endpoint Connections
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListPipelineEndpointConnectionsResponse"/> of <see cref="ListPipelineEndpointConnectionsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the pipeline endpoints connected to pipelines in your account.
+    /// </remarks>
+    public Task<ApiResult<ListPipelineEndpointConnectionsResponse, ListPipelineEndpointConnectionsError>> ListPipelineEndpointConnectionsAsResult(ListPipelineEndpointConnectionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/listPipelineEndpointConnections"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListPipelineEndpointConnectionsResponse>(),
+            ListPipelineEndpointConnectionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Pipeline Endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -338,6 +622,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/listPipelineEndpoints"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListPipelineEndpointsResponse>(),
+            ListPipelineEndpointsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Pipeline Endpoints
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListPipelineEndpointsResponse"/> of <see cref="ListPipelineEndpointsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all pipeline endpoints in your account.
+    /// </remarks>
+    public Task<ApiResult<ListPipelineEndpointsResponse, ListPipelineEndpointsError>> ListPipelineEndpointsAsResult(ListPipelineEndpointsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/listPipelineEndpoints"),
             [],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
@@ -378,6 +688,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// List Pipelines
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListPipelinesResponse"/> of <see cref="ListPipelinesError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all OpenSearch Ingestion pipelines in the current Amazon Web Services account and Region. For more information, see Viewing Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<ListPipelinesResponse, ListPipelinesError>> ListPipelinesAsResult(ListPipelinesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/listPipelines"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListPipelinesResponse>(),
+            ListPipelinesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Tags For Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -392,6 +728,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/listTagsForResource"),
+            [],
+            [new Param("arn", request.Arn)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<OsisListTagsForResourceResponse>(),
+            ListTagsForResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Tags For Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="OsisListTagsForResourceResponse"/> of <see cref="ListTagsForResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all resource tags associated with an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<OsisListTagsForResourceResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/listTagsForResource"),
             [],
             [new Param("arn", request.Arn)],
@@ -432,6 +794,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Put Resource Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutResourcePolicyResponse"/> of <see cref="PutResourcePolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Attaches a resource-based policy to an OpenSearch Ingestion resource. Resource-based policies grant permissions to principals to perform actions on the resource.
+    /// </remarks>
+    public Task<ApiResult<PutResourcePolicyResponse, PutResourcePolicyError>> PutResourcePolicyAsResult(PutResourcePolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/resourcePolicy/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutResourcePolicyResponse>(),
+            PutResourcePolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Revoke Pipeline Endpoint Connections
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -446,6 +834,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/revokePipelineEndpointConnections"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RevokePipelineEndpointConnectionsResponse>(),
+            RevokePipelineEndpointConnectionsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Revoke Pipeline Endpoint Connections
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RevokePipelineEndpointConnectionsResponse"/> of <see cref="RevokePipelineEndpointConnectionsError"/> instance.</returns>
+    /// <remarks>
+    /// Revokes pipeline endpoints from specified endpoint IDs.
+    /// </remarks>
+    public Task<ApiResult<RevokePipelineEndpointConnectionsResponse, RevokePipelineEndpointConnectionsError>> RevokePipelineEndpointConnectionsAsResult(RevokePipelineEndpointConnectionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/revokePipelineEndpointConnections"),
             [],
             [],
@@ -486,6 +900,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Start Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StartPipelineResponse"/> of <see cref="StartPipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Starts an OpenSearch Ingestion pipeline. For more information, see Starting an OpenSearch Ingestion pipeline.
+    /// </remarks>
+    public Task<ApiResult<StartPipelineResponse, StartPipelineError>> StartPipelineAsResult(StartPipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/startPipeline/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            EmptyBody.Instance,
+            JsonResponse.Create<StartPipelineResponse>(),
+            StartPipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Stop Pipeline
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -500,6 +940,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/stopPipeline/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            EmptyBody.Instance,
+            JsonResponse.Create<StopPipelineResponse>(),
+            StopPipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Stop Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StopPipelineResponse"/> of <see cref="StopPipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Stops an OpenSearch Ingestion pipeline. For more information, see Stopping an OpenSearch Ingestion pipeline.
+    /// </remarks>
+    public Task<ApiResult<StopPipelineResponse, StopPipelineError>> StopPipelineAsResult(StopPipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/stopPipeline/{PipelineName}"),
             [new TemplateParam("PipelineName", request.PipelineName)],
             [],
@@ -540,6 +1006,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Tag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="TagResource2Error"/> instance.</returns>
+    /// <remarks>
+    /// Tags an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, TagResource2Error>> TagResource2AsResult(TagResource2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/tagResource"),
+            [],
+            [new Param("arn", request.Arn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            TagResource2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Untag Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -554,6 +1046,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/untagResource"),
+            [],
+            [new Param("arn", request.Arn)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            UntagResource2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Untag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="UntagResource2Error"/> instance.</returns>
+    /// <remarks>
+    /// Removes one or more tags from an OpenSearch Ingestion pipeline. For more information, see Tagging Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UntagResource2Error>> UntagResource2AsResult(UntagResource2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/untagResource"),
             [],
             [new Param("arn", request.Arn)],
@@ -594,6 +1112,32 @@ public sealed class Osis
             cancellationToken);
 
     /// <summary>
+    /// Update Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdatePipelineResponse"/> of <see cref="UpdatePipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Updates an OpenSearch Ingestion pipeline. For more information, see Updating Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<UpdatePipelineResponse, UpdatePipelineError>> UpdatePipelineAsResult(UpdatePipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Tertiary("/2022-01-01/osis/updatePipeline/{PipelineName}"),
+            [new TemplateParam("PipelineName", request.PipelineName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdatePipelineResponse>(),
+            UpdatePipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Validate Pipeline
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -608,6 +1152,32 @@ public sealed class Osis
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Tertiary("/2022-01-01/osis/validatePipeline"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ValidatePipelineResponse>(),
+            ValidatePipelineError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Validate Pipeline
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ValidatePipelineResponse"/> of <see cref="ValidatePipelineError"/> instance.</returns>
+    /// <remarks>
+    /// Checks whether an OpenSearch Ingestion pipeline configuration is valid prior to creation. For more information, see Creating Amazon OpenSearch Ingestion pipelines.
+    /// </remarks>
+    public Task<ApiResult<ValidatePipelineResponse, ValidatePipelineError>> ValidatePipelineAsResult(ValidatePipelineRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Tertiary("/2022-01-01/osis/validatePipeline"),
             [],
             [],

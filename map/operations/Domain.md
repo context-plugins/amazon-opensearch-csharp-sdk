@@ -13,6 +13,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
 - **Signature**: `ListDomainNames(ListDomainNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `engineType` ← `EngineType`
 - **Returns**: `ListDomainNamesResponse`
+- **Result**: `Task<ApiResult<ListDomainNamesResponse, ListDomainNamesError>> ListDomainNamesAsResult(ListDomainNamesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainNamesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
 - **Signature**: `ListDomainNames1(ListDomainNames1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `engineType` ← `EngineType`
 - **Returns**: `EsListDomainNamesResponse`
+- **Result**: `Task<ApiResult<EsListDomainNamesResponse, ListDomainNames1Error>> ListDomainNames1AsResult(ListDomainNames1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainNames1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListDomainsForPackageResponse`
+- **Result**: `Task<ApiResult<ListDomainsForPackageResponse, ListDomainsForPackageError>> ListDomainsForPackageAsResult(ListDomainsForPackageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainsForPackageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
   - required: `PackageId`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsListDomainsForPackageResponse`
+- **Result**: `Task<ApiResult<EsListDomainsForPackageResponse, ListDomainsForPackage1Error>> ListDomainsForPackage1AsResult(ListDomainsForPackage1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainsForPackage1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPackagesForDomainResponse`
+- **Result**: `Task<ApiResult<ListPackagesForDomainResponse, ListPackagesForDomainError>> ListPackagesForDomainAsResult(ListPackagesForDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPackagesForDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +118,7 @@ Accessor: `client.Domain` · Source: `src/AmazonOpensearch/Api/Domain.cs` · 6 o
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsListPackagesForDomainResponse`
+- **Result**: `Task<ApiResult<EsListPackagesForDomainResponse, ListPackagesForDomain1Error>> ListPackagesForDomain1AsResult(ListPackagesForDomain1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPackagesForDomain1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

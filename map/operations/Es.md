@@ -13,6 +13,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `AcceptInboundCrossClusterSearchConnection(AcceptInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrossClusterSearchConnectionId`
 - **Returns**: `AcceptInboundCrossClusterSearchConnectionResponse`
+- **Result**: `Task<ApiResult<AcceptInboundCrossClusterSearchConnectionResponse, AcceptInboundCrossClusterSearchConnectionError>> AcceptInboundCrossClusterSearchConnectionAsResult(AcceptInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AcceptInboundCrossClusterSearchConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `AuthorizeVpcEndpointAccess(AuthorizeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `AuthorizeVpcEndpointAccessResponse`
+- **Result**: `Task<ApiResult<AuthorizeVpcEndpointAccessResponse, AuthorizeVpcEndpointAccessError>> AuthorizeVpcEndpointAccessAsResult(AuthorizeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AuthorizeVpcEndpointAccessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `AuthorizeVpcEndpointAccess1(AuthorizeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `AuthorizeVpcEndpointAccessResponse`
+- **Result**: `Task<ApiResult<AuthorizeVpcEndpointAccessResponse, AuthorizeVpcEndpointAccess1Error>> AuthorizeVpcEndpointAccess1AsResult(AuthorizeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AuthorizeVpcEndpointAccess1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CancelElasticsearchServiceSoftwareUpdate(CancelElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CancelElasticsearchServiceSoftwareUpdateResponse`
+- **Result**: `Task<ApiResult<CancelElasticsearchServiceSoftwareUpdateResponse, CancelElasticsearchServiceSoftwareUpdateError>> CancelElasticsearchServiceSoftwareUpdateAsResult(CancelElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelElasticsearchServiceSoftwareUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,6 +92,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateElasticsearchDomain(CreateElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateElasticsearchDomainResponse`
+- **Result**: `Task<ApiResult<CreateElasticsearchDomainResponse, CreateElasticsearchDomainError>> CreateElasticsearchDomainAsResult(CreateElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateElasticsearchDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateOutboundCrossClusterSearchConnection(CreateOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateOutboundCrossClusterSearchConnectionResponse`
+- **Result**: `Task<ApiResult<CreateOutboundCrossClusterSearchConnectionResponse, CreateOutboundCrossClusterSearchConnectionError>> CreateOutboundCrossClusterSearchConnectionAsResult(CreateOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateOutboundCrossClusterSearchConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -125,6 +131,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateVpcEndpoint(CreateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateVpcEndpointResponse`
+- **Result**: `Task<ApiResult<CreateVpcEndpointResponse, CreateVpcEndpointError>> CreateVpcEndpointAsResult(CreateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateVpcEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -145,6 +152,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DeleteElasticsearchDomain(DeleteElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DeleteElasticsearchDomainResponse`
+- **Result**: `Task<ApiResult<DeleteElasticsearchDomainResponse, DeleteElasticsearchDomainError>> DeleteElasticsearchDomainAsResult(DeleteElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteElasticsearchDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -163,6 +171,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteElasticsearchServiceRole(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteElasticsearchServiceRoleError>> DeleteElasticsearchServiceRoleAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteElasticsearchServiceRoleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -179,6 +188,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DeleteInboundCrossClusterSearchConnection(DeleteInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrossClusterSearchConnectionId`
 - **Returns**: `DeleteInboundCrossClusterSearchConnectionResponse`
+- **Result**: `Task<ApiResult<DeleteInboundCrossClusterSearchConnectionResponse, DeleteInboundCrossClusterSearchConnectionError>> DeleteInboundCrossClusterSearchConnectionAsResult(DeleteInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteInboundCrossClusterSearchConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -196,6 +206,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DeleteOutboundCrossClusterSearchConnection(DeleteOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrossClusterSearchConnectionId`
 - **Returns**: `DeleteOutboundCrossClusterSearchConnectionResponse`
+- **Result**: `Task<ApiResult<DeleteOutboundCrossClusterSearchConnectionResponse, DeleteOutboundCrossClusterSearchConnectionError>> DeleteOutboundCrossClusterSearchConnectionAsResult(DeleteOutboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteOutboundCrossClusterSearchConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -213,6 +224,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DeleteVpcEndpoint(DeleteVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `VpcEndpointId`
 - **Returns**: `DeleteVpcEndpointResponse`
+- **Result**: `Task<ApiResult<DeleteVpcEndpointResponse, DeleteVpcEndpointError>> DeleteVpcEndpointAsResult(DeleteVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteVpcEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -233,6 +245,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `DescribeDomainAutoTunesResponse`
+- **Result**: `Task<ApiResult<DescribeDomainAutoTunesResponse, DescribeDomainAutoTunesError>> DescribeDomainAutoTunesAsResult(DescribeDomainAutoTunesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainAutoTunesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -253,6 +266,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsDescribeDomainAutoTunesResponse`
+- **Result**: `Task<ApiResult<EsDescribeDomainAutoTunesResponse, DescribeDomainAutoTunes1Error>> DescribeDomainAutoTunes1AsResult(DescribeDomainAutoTunes1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainAutoTunes1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -273,6 +287,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `changeid` ← `Changeid`
 - **Returns**: `DescribeDomainChangeProgressResponse`
+- **Result**: `Task<ApiResult<DescribeDomainChangeProgressResponse, DescribeDomainChangeProgressError>> DescribeDomainChangeProgressAsResult(DescribeDomainChangeProgressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainChangeProgressError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -293,6 +308,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `changeid` ← `Changeid`
 - **Returns**: `DescribeDomainChangeProgressResponse`
+- **Result**: `Task<ApiResult<DescribeDomainChangeProgressResponse, DescribeDomainChangeProgress1Error>> DescribeDomainChangeProgress1AsResult(DescribeDomainChangeProgress1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDomainChangeProgress1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -312,6 +328,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DescribeElasticsearchDomain(DescribeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DescribeElasticsearchDomainResponse`
+- **Result**: `Task<ApiResult<DescribeElasticsearchDomainResponse, DescribeElasticsearchDomainError>> DescribeElasticsearchDomainAsResult(DescribeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeElasticsearchDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -331,6 +348,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DescribeElasticsearchDomainConfig2(DescribeElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `DescribeElasticsearchDomainConfigResponse`
+- **Result**: `Task<ApiResult<DescribeElasticsearchDomainConfigResponse, DescribeElasticsearchDomainConfig2Error>> DescribeElasticsearchDomainConfig2AsResult(DescribeElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeElasticsearchDomainConfig2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -349,6 +367,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeElasticsearchDomains(DescribeElasticsearchDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeElasticsearchDomainsResponse`
+- **Result**: `Task<ApiResult<DescribeElasticsearchDomainsResponse, DescribeElasticsearchDomainsError>> DescribeElasticsearchDomainsAsResult(DescribeElasticsearchDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeElasticsearchDomainsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -369,6 +388,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `InstanceType`, `ElasticsearchVersion`
 - **Query params (wire ← C#)**: `domainName` ← `DomainName`
 - **Returns**: `DescribeElasticsearchInstanceTypeLimitsResponse`
+- **Result**: `Task<ApiResult<DescribeElasticsearchInstanceTypeLimitsResponse, DescribeElasticsearchInstanceTypeLimitsError>> DescribeElasticsearchInstanceTypeLimitsAsResult(DescribeElasticsearchInstanceTypeLimitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeElasticsearchInstanceTypeLimitsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -388,6 +408,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeInboundCrossClusterSearchConnections(DescribeInboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeInboundCrossClusterSearchConnectionsResponse`
+- **Result**: `Task<ApiResult<DescribeInboundCrossClusterSearchConnectionsResponse, DescribeInboundCrossClusterSearchConnectionsError>> DescribeInboundCrossClusterSearchConnectionsAsResult(DescribeInboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeInboundCrossClusterSearchConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidPaginationTokenException([NotNullWhen(true)] out InvalidPaginationTokenException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -406,6 +427,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeOutboundCrossClusterSearchConnections(DescribeOutboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeOutboundCrossClusterSearchConnectionsResponse`
+- **Result**: `Task<ApiResult<DescribeOutboundCrossClusterSearchConnectionsResponse, DescribeOutboundCrossClusterSearchConnectionsError>> DescribeOutboundCrossClusterSearchConnectionsAsResult(DescribeOutboundCrossClusterSearchConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeOutboundCrossClusterSearchConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidPaginationTokenException([NotNullWhen(true)] out InvalidPaginationTokenException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -425,6 +447,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DescribeReservedElasticsearchInstanceOfferings(DescribeReservedElasticsearchInstanceOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `offeringId` ← `OfferingId`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `DescribeReservedElasticsearchInstanceOfferingsResponse`
+- **Result**: `Task<ApiResult<DescribeReservedElasticsearchInstanceOfferingsResponse, DescribeReservedElasticsearchInstanceOfferingsError>> DescribeReservedElasticsearchInstanceOfferingsAsResult(DescribeReservedElasticsearchInstanceOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReservedElasticsearchInstanceOfferingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -444,6 +467,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `DescribeReservedElasticsearchInstances(DescribeReservedElasticsearchInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `reservationId` ← `ReservationId`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `DescribeReservedElasticsearchInstancesResponse`
+- **Result**: `Task<ApiResult<DescribeReservedElasticsearchInstancesResponse, DescribeReservedElasticsearchInstancesError>> DescribeReservedElasticsearchInstancesAsResult(DescribeReservedElasticsearchInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReservedElasticsearchInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -462,6 +486,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `DescribeVpcEndpoints(DescribeVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DescribeVpcEndpointsResponse`
+- **Result**: `Task<ApiResult<DescribeVpcEndpointsResponse, DescribeVpcEndpointsError>> DescribeVpcEndpointsAsResult(DescribeVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeVpcEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -482,6 +507,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `GetCompatibleElasticsearchVersions(GetCompatibleElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `domainName` ← `DomainName`
 - **Returns**: `GetCompatibleElasticsearchVersionsResponse`
+- **Result**: `Task<ApiResult<GetCompatibleElasticsearchVersionsResponse, GetCompatibleElasticsearchVersionsError>> GetCompatibleElasticsearchVersionsAsResult(GetCompatibleElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCompatibleElasticsearchVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -502,6 +528,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `GetUpgradeHistoryResponse`
+- **Result**: `Task<ApiResult<GetUpgradeHistoryResponse, GetUpgradeHistoryError>> GetUpgradeHistoryAsResult(GetUpgradeHistoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUpgradeHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +549,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `EsGetUpgradeHistoryResponse`
+- **Result**: `Task<ApiResult<EsGetUpgradeHistoryResponse, GetUpgradeHistory1Error>> GetUpgradeHistory1AsResult(GetUpgradeHistory1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUpgradeHistory1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -541,6 +569,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `GetUpgradeStatus(GetUpgradeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `GetUpgradeStatusResponse`
+- **Result**: `Task<ApiResult<GetUpgradeStatusResponse, GetUpgradeStatusError>> GetUpgradeStatusAsResult(GetUpgradeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUpgradeStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -560,6 +589,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `GetUpgradeStatus1(GetUpgradeStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `EsGetUpgradeStatusResponse`
+- **Result**: `Task<ApiResult<EsGetUpgradeStatusResponse, GetUpgradeStatus1Error>> GetUpgradeStatus1AsResult(GetUpgradeStatus1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetUpgradeStatus1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -580,6 +610,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `ElasticsearchVersion`
 - **Query params (wire ← C#)**: `domainName` ← `DomainName`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListElasticsearchInstanceTypesResponse`
+- **Result**: `Task<ApiResult<ListElasticsearchInstanceTypesResponse, ListElasticsearchInstanceTypesError>> ListElasticsearchInstanceTypesAsResult(ListElasticsearchInstanceTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListElasticsearchInstanceTypesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -599,6 +630,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `ListElasticsearchVersions(ListElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListElasticsearchVersionsResponse`
+- **Result**: `Task<ApiResult<ListElasticsearchVersionsResponse, ListElasticsearchVersionsError>> ListElasticsearchVersionsAsResult(ListElasticsearchVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListElasticsearchVersionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -619,6 +651,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`
 - **Returns**: `ListVpcEndpointAccessResponse`
+- **Result**: `Task<ApiResult<ListVpcEndpointAccessResponse, ListVpcEndpointAccessError>> ListVpcEndpointAccessAsResult(ListVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVpcEndpointAccessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -639,6 +672,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`
 - **Returns**: `EsListVpcEndpointAccessResponse`
+- **Result**: `Task<ApiResult<EsListVpcEndpointAccessResponse, ListVpcEndpointAccess1Error>> ListVpcEndpointAccess1AsResult(ListVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVpcEndpointAccess1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -658,6 +692,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `ListVpcEndpoints(ListVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`
 - **Returns**: `EsListVpcEndpointsResponse`
+- **Result**: `Task<ApiResult<EsListVpcEndpointsResponse, ListVpcEndpointsError>> ListVpcEndpointsAsResult(ListVpcEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVpcEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -678,6 +713,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`
 - **Returns**: `ListVpcEndpointsForDomainResponse`
+- **Result**: `Task<ApiResult<ListVpcEndpointsForDomainResponse, ListVpcEndpointsForDomainError>> ListVpcEndpointsForDomainAsResult(ListVpcEndpointsForDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVpcEndpointsForDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -698,6 +734,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
   - required: `DomainName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`
 - **Returns**: `EsListVpcEndpointsForDomainResponse`
+- **Result**: `Task<ApiResult<EsListVpcEndpointsForDomainResponse, ListVpcEndpointsForDomain1Error>> ListVpcEndpointsForDomain1AsResult(ListVpcEndpointsForDomain1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListVpcEndpointsForDomain1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -716,6 +753,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `PurchaseReservedElasticsearchInstanceOffering(PurchaseReservedElasticsearchInstanceOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `PurchaseReservedElasticsearchInstanceOfferingResponse`
+- **Result**: `Task<ApiResult<PurchaseReservedElasticsearchInstanceOfferingResponse, PurchaseReservedElasticsearchInstanceOfferingError>> PurchaseReservedElasticsearchInstanceOfferingAsResult(PurchaseReservedElasticsearchInstanceOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PurchaseReservedElasticsearchInstanceOfferingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -736,6 +774,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `RejectInboundCrossClusterSearchConnection(RejectInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `CrossClusterSearchConnectionId`
 - **Returns**: `RejectInboundCrossClusterSearchConnectionResponse`
+- **Result**: `Task<ApiResult<RejectInboundCrossClusterSearchConnectionResponse, RejectInboundCrossClusterSearchConnectionError>> RejectInboundCrossClusterSearchConnectionAsResult(RejectInboundCrossClusterSearchConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RejectInboundCrossClusterSearchConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -753,6 +792,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `RevokeVpcEndpointAccess(RevokeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RevokeVpcEndpointAccessError>> RevokeVpcEndpointAccessAsResult(RevokeVpcEndpointAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeVpcEndpointAccessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -772,6 +812,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `RevokeVpcEndpointAccess1(RevokeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, RevokeVpcEndpointAccess1Error>> RevokeVpcEndpointAccess1AsResult(RevokeVpcEndpointAccess1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeVpcEndpointAccess1Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -790,6 +831,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartElasticsearchServiceSoftwareUpdate(StartElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartElasticsearchServiceSoftwareUpdateResponse`
+- **Result**: `Task<ApiResult<StartElasticsearchServiceSoftwareUpdateResponse, StartElasticsearchServiceSoftwareUpdateError>> StartElasticsearchServiceSoftwareUpdateAsResult(StartElasticsearchServiceSoftwareUpdateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartElasticsearchServiceSoftwareUpdateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -810,6 +852,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Signature**: `UpdateElasticsearchDomainConfig2(UpdateElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `DomainName`
 - **Returns**: `UpdateElasticsearchDomainConfigResponse`
+- **Result**: `Task<ApiResult<UpdateElasticsearchDomainConfigResponse, UpdateElasticsearchDomainConfig2Error>> UpdateElasticsearchDomainConfig2AsResult(UpdateElasticsearchDomainConfig2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateElasticsearchDomainConfig2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetInvalidTypeException([NotNullWhen(true)] out InvalidTypeException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -829,6 +872,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateVpcEndpoint(UpdateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateVpcEndpointResponse`
+- **Result**: `Task<ApiResult<UpdateVpcEndpointResponse, UpdateVpcEndpointError>> UpdateVpcEndpointAsResult(UpdateVpcEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateVpcEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -848,6 +892,7 @@ Accessor: `client.Es` · Source: `src/AmazonOpensearch/Api/Es.cs` · 45 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpgradeElasticsearchDomain(UpgradeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpgradeElasticsearchDomainResponse`
+- **Result**: `Task<ApiResult<UpgradeElasticsearchDomainResponse, UpgradeElasticsearchDomainError>> UpgradeElasticsearchDomainAsResult(UpgradeElasticsearchDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpgradeElasticsearchDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBaseException([NotNullWhen(true)] out BaseException? value)` [400] · `TryGetDisabledOperationException([NotNullWhen(true)] out DisabledOperationException? value)` [409] · `TryGetInternalException([NotNullWhen(true)] out InternalException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
